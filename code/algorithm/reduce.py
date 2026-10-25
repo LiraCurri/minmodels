@@ -140,7 +140,7 @@ def small_model(q, use_local=True):
         r=reduce_inf(c)
         if best is None or height(r)<height(best): best=r
     h_locus=height(best)
-    if use_local: best=local_search(best)
+    if use_local: best=local_search(best, depth=3)   # Alg. 7.1(5): depth 3
     return best, h_locus
 def scramble(q, size=12, rng=random):
     while True:
