@@ -1,0 +1,7 @@
+env/
+__pycache__/
+*.log
+m3census
+census3
+data/
+results/
