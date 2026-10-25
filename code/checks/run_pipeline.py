@@ -11,15 +11,22 @@ order (--seed). Appends one line per point to --out; rerunning skips points alre
 interrupted and restarted at any time.
 Output columns: key, H, status, h_descent, h_locus, h_alg, model (c0..c7 of the final map), secs.
 """
-import argparse, gzip, os, random, sys, time
+import argparse, gzip, os, random, signal, sys, time
 from multiprocessing import Pool
 from fractions import Fraction as Fr
+import cypari2   # imported before our SIGALRM handler: cypari2 (cysignals) installs its own signal handlers on import
+
+TIMEOUT = 600
+class Timeout(Exception):
+    pass
+def _alarm(signum, frame):
+    raise Timeout()
 
 def m12(x): return Fr(1, 3) * x[0]**2 * x[1] + x[0] * x[4] - x[3]**2
 
 def work(item):
     key, H = item
-    t = time.time()
+    t = time.time(); signal.signal(signal.SIGALRM, _alarm); signal.alarm(TIMEOUT)
     try:
         from descent import descend
         from reduce import small_model, height
@@ -29,8 +36,12 @@ def work(item):
             return f"{key}\t{H}\tdescent_failed\t\t\t\t\t{time.time()-t:.3f}\n"
         b, hl = small_model(q)
         return f"{key}\t{H}\tok\t{height(q)}\t{hl}\t{height(b)}\t{','.join(map(str, b))}\t{time.time()-t:.3f}\n"
+    except (Timeout, KeyboardInterrupt):   # inside PARI calls cysignals raises AlarmInterrupt, a KeyboardInterrupt
+        return f"{key}\t{H}\ttimeout\t\t\t\t\t{time.time()-t:.3f}\n"
     except Exception as e:
         return f"{key}\t{H}\terror:{type(e).__name__}\t\t\t\t\t{time.time()-t:.3f}\n"
+    finally:
+        signal.alarm(0)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -39,7 +50,9 @@ def main():
     ap.add_argument('--per-shell', type=int, default=25000)
     ap.add_argument('--workers', type=int, default=os.cpu_count())
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--timeout', type=int, default=600)
     a = ap.parse_args()
+    global TIMEOUT; TIMEOUT = a.timeout
 
     shells = {0: [], 1: [], 2: [], 3: []}
     opener = gzip.open if a.census.endswith('.gz') else open
@@ -62,9 +75,10 @@ def main():
         print(f'shell {sh}: {len(pts)} eligible, {min(len(pts), a.per_shell)} selected', file=sys.stderr)
 
     done = set()
-    if os.path.exists(a.out):
-        with open(a.out) as f:
-            done = {l.split('\t', 1)[0] for l in f if l.strip()}
+    if os.path.exists(a.out):      # keep only complete, well-formed lines (an interrupted run can leave a partial last line)
+        good = [l for l in open(a.out) if l.endswith('\n') and len(l.rstrip('\n').split('\t')) == 8]
+        with open(a.out, 'w') as f: f.writelines(good)
+        done = {l.split('\t', 1)[0] for l in good}
     todo = [p for p in todo if p[0] not in done]
     print(f'{len(done)} already done, {len(todo)} to do, {a.workers} workers', file=sys.stderr)
 
