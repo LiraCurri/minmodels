@@ -1,0 +1,9 @@
+{
+ "rule_recall": 0.98,
+ "rule_precision": 0.0021,
+ "rule_flag_rate": 0.359,
+ "gb_precision_at_same_recall": 0.0259,
+ "gb_auc": 0.9968,
+ "n_eval": 4575849,
+ "base_rate": 0.00076
+}
