@@ -73,6 +73,8 @@ def main():
         rng.shuffle(pts)
         todo += pts[:a.per_shell]
         print(f'shell {sh}: {len(pts)} eligible, {min(len(pts), a.per_shell)} selected', file=sys.stderr)
+    del shells, pts            # the full list of eligible census points (millions) is no longer needed
+    import gc; gc.collect()
 
     done = set()
     if os.path.exists(a.out):      # keep only complete, well-formed lines (an interrupted run can leave a partial last line)
@@ -83,11 +85,14 @@ def main():
     print(f'{len(done)} already done, {len(todo)} to do, {a.workers} workers', file=sys.stderr)
 
     t0 = time.time(); n = 0
-    with open(a.out, 'a') as out, Pool(a.workers) as pool:
+    gc.collect(); gc.freeze()   # workers are forked from this process: keep their copy small and untouched
+    # maxtasksperchild: each worker is replaced after 200 points, so memory cannot creep up over a long run
+    with open(a.out, 'a') as out, Pool(a.workers, maxtasksperchild=200) as pool:
         for line in pool.imap_unordered(work, todo, chunksize=20):
             out.write(line); n += 1
-            if n % 1000 == 0:
+            if n % 100 == 0:
                 out.flush()
+            if n % 1000 == 0:
                 rate = n / (time.time() - t0)
                 print(f'{n}/{len(todo)}  {rate:.1f} pts/s  eta {(len(todo)-n)/rate/60:.0f} min', file=sys.stderr)
     print(f'finished {n} points in {(time.time()-t0)/60:.1f} min', file=sys.stderr)

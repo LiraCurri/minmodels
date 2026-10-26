@@ -140,7 +140,8 @@ def main():
           f'max {a.max_nodes} nodes, timeout {a.timeout}s, {a.workers} workers', file=sys.stderr)
     new = not os.path.exists(a.out) or os.path.getsize(a.out) == 0
     t0 = time.time(); n = 0
-    with open(a.out, 'a') as out, Pool(a.workers) as pool:
+    import gc; gc.collect(); gc.freeze()
+    with open(a.out, 'a') as out, Pool(a.workers, maxtasksperchild=50) as pool:
         if new: out.write('\t'.join(COLS) + '\n')
         for r in pool.imap_unordered(work, [(l, a) for l in todo], chunksize=2):
             out.write(r); n += 1
