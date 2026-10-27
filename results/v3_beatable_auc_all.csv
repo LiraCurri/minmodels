@@ -1,8 +1,8 @@
 features,AUC,AUC_lo,AUC_hi
-log H only,0.709,0.687,0.729
-A geometry,0.921,0.909,0.931
-"B +m12,I6",0.92,0.91,0.931
-C +valuations,0.939,0.929,0.949
-D all,0.941,0.93,0.953
-D + log h_alg,0.956,0.947,0.965
-log h_alg only,0.693,0.685,0.702
+log H only,0.709,0.691,0.728
+A geometry,0.921,0.91,0.932
+"B +m12,I6",0.92,0.909,0.931
+C +valuations,0.939,0.928,0.949
+D all,0.941,0.93,0.951
+D + log h_alg,0.956,0.947,0.962
+log h_alg only,0.693,0.684,0.701
