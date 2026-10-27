@@ -51,6 +51,7 @@ def main():
     ap.add_argument('--workers', type=int, default=os.cpu_count())
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--timeout', type=int, default=600)
+    ap.add_argument('--min-h', type=float, default=0.0, help='use only points with H > min-h (e.g. 5 for the shell 5 < H <= 6)')
     a = ap.parse_args()
     global TIMEOUT; TIMEOUT = a.timeout
 
@@ -65,6 +66,8 @@ def main():
             if xi[0] == 0 or m12(xi) == 0:
                 continue
             H = float(H)
+            if H <= a.min_h:
+                continue
             sh = 0 if H <= 2 else 1 if H <= 3 else 2 if H <= 4 else 3
             shells[sh].append((key, H))
     rng = random.Random(a.seed)
