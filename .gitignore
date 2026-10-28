@@ -5,3 +5,5 @@ m3census
 census3
 data/
 results/
+__pycache__/
+.ipynb_checkpoints/
