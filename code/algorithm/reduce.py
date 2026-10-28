@@ -43,18 +43,15 @@ def covariant_points(q):
         a,b,c=float(a),float(b),float(c)
         D=b*b-4*a*c
         if a!=0 and D<0: pts.append(complex(-b/(2*a), math.sqrt(-D)/(2*abs(a))))
-    # Julia point of I (always defined): minimise sum t_j |z-a_j|^2/Im z ; use simple fixed-point iteration
+    # Julia point of I: the weighted hyperbolic centroid of the roots, x = sum t Re / sum t, y = sqrt(sum t |a-x|^2 / sum t),
+    # with weights t_j = 1/|I'(a_j)|. In floating point, and clamped at |I'| = 1e-12, so ill-conditioned at a multiple root.
     import numpy as np
     roots=np.roots([float(v) for v in I]) if I[0]!=0 else np.roots([float(v) for v in I[1:]])
     if len(roots)>=2:
         dI=np.polyder(np.array([float(v) for v in I]))
         t=np.array([1.0/max(abs(np.polyval(dI,r)),1e-12) for r in roots])
-        z=complex(0,1)
-        for _ in range(60):
-            # closed-form minimiser for weighted hyperbolic centroid: x = sum t Re / sum t ; y = sqrt( sum t|a-x|^2 / sum t )
-            x=float(np.sum(t*roots.real)/np.sum(t)); y=math.sqrt(max(float(np.sum(t*(abs(roots-x)**2))/np.sum(t)),1e-12))
-            z=complex(x,y); break
-        pts.append(z)
+        x=float(np.sum(t*roots.real)/np.sum(t)); y=math.sqrt(max(float(np.sum(t*(abs(roots-x)**2))/np.sum(t)),1e-12))
+        pts.append(complex(x,y))
     return pts
 def to_fundamental(z):
     """return M=(a,b,c,d) in SL2(Z) with M z in the standard fundamental domain"""
@@ -82,7 +79,7 @@ def reduce_inf(q):
         for M in GENS:
             c=conj(best,*M)
             if height(c)<height(best): best=c; improved=True
-    # words of length <=3
+    # words of length <= 4
     cur=best
     for L in (2,3,4):          # all words of length <= 4  [m3, Alg. 7.1(4)]
         for word in itertools.product(GENS,repeat=L):
