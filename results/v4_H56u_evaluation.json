@@ -1,0 +1,58 @@
+{
+ "points": 10000,
+ "searched": 10000,
+ "misses": 339,
+ "genuine": 106,
+ "truncated": 0.047,
+ "prime_above_13": 0.325,
+ "median_h_alg": 108.0,
+ "reference_larger_than_A": 1,
+ "surface_share": 0.0183,
+ "surface_genuine": 24,
+ "rate_on": 0.131,
+ "rate_off": 0.0084,
+ "halves": {
+  "xi5<0": "21/97",
+  "xi5>0": "3/84"
+ },
+ "all_AUC": [
+  0.94,
+  0.926,
+  0.95
+ ],
+ "all_AP": 0.426,
+ "all_capture": {
+  "top 5%": 0.625,
+  "top 10%": 0.802
+ },
+ "genuine_AUC": [
+  0.907,
+  0.876,
+  0.933
+ ],
+ "genuine_AP": 0.176,
+ "genuine_capture": {
+  "top 5%": 0.679,
+  "top 10%": 0.774
+ },
+ "off_AUC": [
+  0.889,
+  0.855,
+  0.919
+ ],
+ "surface_rule_5": "searches 6.7%, finds 68/106",
+ "surface_rule_10": "searches 11.7%, finds 77/106",
+ "flagged": 0.0699,
+ "repair_verified": {
+  "1": 10000
+ },
+ "repair_larger_than_A": 4,
+ "corrected_step5": 236,
+ "corrected_step5_on_genuine": 17,
+ "left_after_fix": 103,
+ "Aplus_all": "317/339",
+ "Aplus_genuine": "92/106",
+ "Aplus_on_left": "81/103",
+ "ablation_genuine": "triage 76, repair 68, both 91 of 106",
+ "ablation_all": "triage 173, repair 282, both 312 of 339"
+}
