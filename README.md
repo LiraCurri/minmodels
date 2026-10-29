@@ -4,8 +4,13 @@ Code and results for the paper *Where the search for minimal models fails: cubic
 (E. Shaska). Given a rational point P of the moduli space M3 of cubic rational maps over Q, the problem is to find a map in the
 class of P with the smallest possible integer coefficients. Algorithm A (the explicit descent, minimisation, reduction and local
 search of the M3 paper, Alg. 7.1) returns an upper bound h_alg for the minimal height. This repository measures where it fails,
-locates the failures, and evaluates Algorithm A+, which adds a corrected step 5, a targeted repair and a classifier-guided deep
-search.
+locates the failures, and evaluates Algorithm A+, which adds a targeted repair and a classifier-guided deep search.
+
+**Which answer is Algorithm A's.** Algorithm A follows Alg. 7.1 as published: step 5 keeps the best model of the whole depth-3
+neighbourhood and repeats while the height decreases. The `h_alg` column of the `pipeline_*`, `deep5_*` and `targeted_*` files is the
+answer of our first implementation, whose step 5 moved at the first depth containing a smaller model (the "first-improvement variant").
+Algorithm A's own answer is the column `b3A` of `results/b3_all_*.tsv` (from `b3_check.py --all`), and `analysis.ipynb` uses it
+everywhere; the variant appears in the paper only as a labelled comparison.
 
 Everything here is computed from the formulas of Badr–Shaska–Shaska (invariants, strata) and of the M3 paper (canonical
 representatives, Algorithm A), independently of the production code of those papers. Every model reported as an improvement is
@@ -28,7 +33,8 @@ code/
               verify_models.py      checks that every model of a pipeline file lies in its class
               deep_check.py         the depth-5 reference search from the step-4 model    -> results/deep5_*_locus*.tsv
               targeted_check.py     the targeted repair (8,400 composite moves), verified  -> results/targeted_*.tsv
-              b3_check.py           the corrected step 5 with step 5's own moves          -> results/b3_check_*.tsv
+              b3_check.py           step 5 as published, from the step-4 model; with --all at every point -> results/b3_all_*.tsv
+                                    (without --all only on the variant's misses -> results/b3_check_*.tsv)
               benchmark.py          timing of every component of Algorithm A+             -> results/benchmark*.tsv
               start_check.py        dependence on the starting model                       -> results/start_check.tsv
               remedy_check.py       the normal-form remedy on the surface (negative result)
@@ -56,9 +62,11 @@ The large data files are not in the repository: they are in the release **data-v
 | `B6_shell56_uniform10k.tsv`, `B7s/sample7_classified.tsv` | `data/census/` | the held-out samples at 5 < H <= 6 (uniform) and 6 < H <= 7 (0.1% thinning) |
 | `pipeline_B5_v3.tsv` | `results/` | Algorithm A on the 61,725 points with H <= 5 |
 | `deep5_B5_v3_locus_all.tsv` | `results/` | the reference search on the same points |
-| `pipeline_B6_56u.tsv`, `deep5_B6_56u_locus.tsv`, `targeted_B6u.tsv`, `b3_check_B6u.tsv` | `results/` | held-out shell 5 < H <= 6 |
-| `pipeline_B7_67.tsv`, `deep5_B7_67_locus.tsv`, `targeted_B7.tsv`, `b3_check_B7.tsv` | `results/` | held-out shell 6 < H <= 7 |
-| `targeted_B5_*.tsv`, `b3_check_B5.tsv`, `benchmark.tsv`, `benchmark_B6u.tsv`, `start_check.tsv` | `results/` | repair, corrected step 5, timing and start-dependence runs |
+| `b3_all_B5.tsv`, `b3_all_B6u.tsv`, `b3_all_B7.tsv` | `results/` | Algorithm A's answer (`b3A`) at every point of the three samples |
+| `pipeline_B6_56u.tsv`, `deep5_B6_56u_locus.tsv`, `targeted_B6u.tsv` | `results/` | held-out shell 5 < H <= 6 |
+| `pipeline_B7_67.tsv`, `deep5_B7_67_locus.tsv`, `targeted_B7.tsv` | `results/` | held-out shell 6 < H <= 7 |
+| `targeted_B5_{misses,extra,genuine,surface,sample}.tsv` | `results/` | the repair below H = 5; together they cover every miss of Algorithm A (`extra`: its misses where the variant succeeded) |
+| `benchmark.tsv`, `benchmark_B6u.tsv`, `start_check.tsv`, `b3_check_*.tsv` | `results/` | timing, start dependence, and the step-5 comparison on the variant's misses |
 
 ## Requirements
 
@@ -79,9 +87,13 @@ python3 code/checks/run_pipeline.py   --census data/census/B6_shell56_uniform10k
 python3 code/checks/verify_models.py  results/pipeline_B6_56u.tsv
 python3 code/checks/deep_check.py     --pipeline results/pipeline_B6_56u.tsv --out results/deep5_B6_56u_locus.tsv --per-shell 10000 --depth 5 --start locus --workers 12
 python3 code/checks/targeted_check.py --deep results/deep5_B6_56u_locus.tsv --select sample --n 10000 --out results/targeted_B6u.tsv --workers 12
-python3 code/checks/b3_check.py       --deep results/deep5_B6_56u_locus.tsv --out results/b3_check_B6u.tsv --workers 12
+python3 code/checks/b3_check.py --all --deep results/deep5_B6_56u_locus.tsv --out results/b3_all_B6u.tsv --workers 12
 python3 code/checks/benchmark.py      --deep results/deep5_B6_56u_locus.tsv --n 1000 --with-deep --workers 8 --out results/benchmark_B6u.tsv
 ```
+
+Below H = 5 the repair ran on the variant's misses, the surface and a sample; the misses of Algorithm A outside these were added with
+`targeted_check.py --select keys --keys results/extra_keys_B5.txt --out results/targeted_B5_extra.tsv`. The notebook stops with an assertion
+if any miss of Algorithm A lacks a verified repair run.
 
 Then run `code/ml/analysis.ipynb` from top to bottom (two to three hours). It is the only analysis notebook: it writes every table
 to `results/final_*.csv`, the figures to `results/final_fig_*.pdf`, the held-out evaluations to `results/final_H56_evaluation.json`
@@ -102,12 +114,13 @@ Other entry points:
 ## File formats
 
 - census (classified): `key \t stratum \t fine \t S \t H`, where key is the canonical representative `xi0:xi1:xi2:xi3:xi4:xi5`.
-- pipeline (no header): `key, H, status, h_descent, h_locus, h_alg, model (c0,...,c7), secs`.
+- pipeline (no header): `key, H, status, h_descent, h_locus, h_alg, model (c0,...,c7), secs`; here `h_alg` is the first-improvement variant's answer.
 - reference search: `key, H, start, h_start, h_alg, status, depth_done, primes_used, primes_skipped, best_by_depth, nodes,
   nodes_to_best, h_best, improved, verified, path, best_model, secs`; `path` lists the moves (`T+`, `T-`, `S`, `N`, `p<p>a<a>`, `p<p>v`).
 - targeted repair: `key, h_alg, h_best, best_d3, h_step4, h_targeted, h_targeted_then_step5, candidates, secs, verified, model, status`;
   `status` is `ok` only if the repaired model passes verification (`verified = 1`), otherwise `unverified`, and such rows are never used.
-- corrected step 5: `key, h_alg, h_best, b3_ref, b3A1, b3A, primes_used, status`.
+- step 5 (`b3_check.py`): `key, h_alg, h_best, b3_ref, b3A1, b3A, primes_used, status`; `b3A` is Algorithm A's answer (step 5 as published),
+  `b3A1` the best of a single depth-3 neighbourhood with step 5's moves, `b3_ref` the same with the reference search's moves, `h_alg` the variant's answer.
 - records: `key \t h \t stratum \t c0,...,c7`; classes: `key \t h_min \t stratum \t n_records`;
   perclass: `key \t h_min \t stratum \t n_hmin_reps \t res_hmin \t res_min \t hmin_model_is_resmin \t model`.
 - strata: U generic, L1 C2 (xi2 = xi3 = 0), L2 C2 (xi5 = m12 = 0), L3 C3, L4 V4, L5 V4, L6 A4, L7 D4.

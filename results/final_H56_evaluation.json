@@ -1,58 +1,55 @@
 {
  "points": 10000,
  "searched": 10000,
- "misses": 339,
- "genuine": 106,
+ "misses": 122,
+ "genuine": 108,
  "truncated": 0.047,
  "prime_above_13": 0.325,
  "median_h_alg": 108.0,
  "reference_larger_than_A": 1,
  "surface_share": 0.0183,
- "surface_genuine": 24,
- "rate_on": 0.131,
- "rate_off": 0.0084,
+ "surface_genuine": 27,
+ "rate_on": 0.148,
+ "rate_off": 0.0083,
  "halves": {
-  "xi5<0": "21/97",
+  "xi5<0": "24/97",
   "xi5>0": "3/84"
  },
  "all_AUC": [
-  0.94,
-  0.929,
-  0.949
- ],
- "all_AP": 0.426,
- "all_capture": {
-  "top 5%": 0.625,
-  "top 10%": 0.802
- },
- "genuine_AUC": [
-  0.907,
-  0.869,
+  0.91,
+  0.883,
   0.933
  ],
- "genuine_AP": 0.176,
+ "all_AP": 0.219,
+ "all_capture": {
+  "top 5%": 0.68,
+  "top 10%": 0.746
+ },
+ "genuine_AUC": [
+  0.915,
+  0.886,
+  0.941
+ ],
+ "genuine_AP": 0.21,
  "genuine_capture": {
-  "top 5%": 0.679,
-  "top 10%": 0.774
+  "top 5%": 0.713,
+  "top 10%": 0.769
  },
  "off_AUC": [
-  0.889,
-  0.855,
-  0.917
+  0.88,
+  0.846,
+  0.914
  ],
- "surface_rule_5": "searches 6.7%, finds 68/106",
- "surface_rule_10": "searches 11.7%, finds 77/106",
- "flagged": 0.0699,
+ "surface_rule_5": "searches 6.7%, finds 72/108",
+ "surface_rule_10": "searches 11.7%, finds 79/108",
+ "flagged": 0.0754,
  "repair_verified": {
   "1": 10000
  },
- "repair_larger_than_A": 4,
- "corrected_step5": 236,
- "corrected_step5_on_genuine": 17,
- "left_after_fix": 103,
- "Aplus_all": "317/339",
- "Aplus_genuine": "92/106",
- "Aplus_on_left": "81/103",
- "ablation_genuine": "triage 76, repair 68, both 91 of 106",
- "ablation_all": "triage 173, repair 282, both 312 of 339"
+ "repair_larger_than_A": 14,
+ "misses_first_improvement": 339,
+ "Aplus_all": "99/122",
+ "Aplus_genuine": "93/108",
+ "ablation_genuine": "triage 79, repair 72 of 108",
+ "ablation_all": "triage 85, repair 72 of 122"
 }

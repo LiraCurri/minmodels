@@ -2,9 +2,11 @@
 
 The reference search (deep_check.py) records b3_ref, the best height within depth 3 of the step-4 model, over z+1, z-1, -1/z, -z and the
 p-adic moves at 2, 3 and every prime p <= 13 with p^2 | Res. Step 5 of Algorithm A, and its corrected version, move only at 2 and 3.
-For every miss (improved == 1) this script recomputes, from the step-4 model and with exactly step 5's eleven moves:
+For every miss of the first-improvement implementation (improved == 1), or with --all for every point, this script recomputes, from the
+step-4 model and with exactly step 5's eleven moves:
   b3A1  the best height in one ball of radius 3 (directly comparable with b3_ref; equal to it when the search moved only at 2 and 3)
-  b3A   the corrected step 5: the best of the depth-3 ball, repeated while it improves (benchmark.local_search_best)
+  b3A   step 5 as published in [m3, Alg. 7.1]: the best of the depth-3 ball, repeated while it improves (benchmark.local_search_best);
+        with --all, b3A is the height Algorithm A returns as published, at every point
 Usage (repository root):
   PYTHONPATH=code/enumerate:code/algorithm:code/checks:code/ml python3 code/checks/b3_check.py \
       --deep results/deep5_B5_v3_locus_all.tsv --out results/b3_check_B5.tsv --workers 12
@@ -43,22 +45,29 @@ def work(row):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--deep', required=True); ap.add_argument('--out', required=True); ap.add_argument('--workers', type=int, default=os.cpu_count())
+    ap.add_argument('--all', action='store_true', help='every point, not only the misses of the first-improvement implementation')
     a = ap.parse_args(); rows = []
     with open(a.deep) as f:
         cols = f.readline().rstrip('\n').split('\t'); ix = {c: i for i, c in enumerate(cols)}
         for line in f:
             r = line.rstrip('\n').split('\t')
-            if len(r) != len(cols) or r[ix['status']] not in ('complete', 'truncated') or r[ix['improved']] != '1': continue
+            if len(r) != len(cols) or r[ix['status']] not in ('complete', 'truncated') or (not a.all and r[ix['improved']] != '1'): continue
             bbd = [x for x in r[ix['best_by_depth']].split(',') if x]
             b3 = int(float(bbd[2])) if len(bbd) > 2 else int(r[ix['h_alg']])
             rows.append((r[ix['key']], int(r[ix['h_alg']]), int(r[ix['h_best']]), b3, r[ix['primes_used']]))
-    print(f'{len(rows)} misses', file=sys.stderr); t0 = time.time()
+    print(f'{len(rows)} points', file=sys.stderr); t0 = time.time()
     with open(a.out, 'w') as out, Pool(a.workers, maxtasksperchild=100) as pool:
         out.write('key\th_alg\th_best\tb3_ref\tb3A1\tb3A\tprimes_used\tstatus\n')
         for r in pool.imap_unordered(work, rows, chunksize=4): out.write(r)
     print(f'finished in {(time.time()-t0)/60:.1f} min', file=sys.stderr)
     import pandas as pd
     t = pd.read_csv(a.out, sep='\t'); t = t[t.status == 'ok']
+    if a.all:
+        print(f'published Algorithm A (b3A) on all {len(t)} points: misses against the reference {int((t.b3A > t.h_best).sum())} '
+              f'| below the reference {int((t.b3A < t.h_best).sum())} | smaller than the first-improvement answer {int((t.b3A < t.h_alg).sum())} '
+              f'| larger than it {int((t.b3A > t.h_alg).sum())} | misses where the first-improvement answer reached the reference '
+              f'{int(((t.b3A > t.h_best) & (t.h_alg <= t.h_best)).sum())}')
+        t = t[t.h_best < t.h_alg]
     greedy_ref = t.b3_ref < t.h_alg; genuine_ref = t.h_best < t[['h_alg', 'b3_ref']].min(axis=1)
     greedy_A = t.b3A1 < t.h_alg; genuine_A = t.h_best < t[['h_alg', 'b3A1']].min(axis=1)
     resolved = t.b3A <= t.h_best

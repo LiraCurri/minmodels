@@ -1,4 +1,10 @@
-"""Targeted search from the step-4 model: every chain of 1..3 moves at the primes 2 and 3 (the matrices (p a; 0 1) and diag(1, p)),
+"""Targeted repair, a component of Algorithm A+. From the model after step 4: every chain of zero to three conjugations at 2 and 3, followed by
+every word of length at most two in z+1, z-1, -1/z, -z ((1+7+7^2+7^3)(1+4+4^2) = 8400 candidates); then a local search with step 5's eleven
+moves from the best candidate. That final local search is the first-improvement search reduce.local_search (it moves at the first depth where an
+improvement appears), not the best-of-neighbourhood step 5 of [m3, Alg. 7.1]; Algorithm A+ keeps the smallest verified candidate, so the choice
+affects only how much the repair finds, never the correctness of the result.
+
+Targeted search from the step-4 model: every chain of 1..3 moves at the primes 2 and 3 (the matrices (p a; 0 1) and diag(1, p)),
 followed by every word of length <= 2 in z+1, z-1, -1/z, -z. This mirrors the improving paths of the genuine misses on the surface
 xi1 = xi2 = 0 (a 2-adic step of determinant up to 8, then S and T+), at about 8,400 candidates per point instead of the ~235,000 nodes of
 the depth-5 search.
@@ -8,7 +14,8 @@ and the best model of the targeted search (and of the targeted search followed b
 Usage (repository root):
   PYTHONPATH=code/enumerate:code/algorithm:code/checks python3 code/checks/targeted_check.py \
       --deep results/deep5_B5_v3_locus_all.tsv --select surface --out results/targeted_B5_surface.tsv --workers 8
-  --select surface | genuine | misses | sample   (sample: --n random points; genuine: the points where the deep search beats the best within
+  --select surface | genuine | misses | sample | keys   (keys: the points listed, one key per line, in --keys FILE)
+  (sample: --n random points; genuine: the points where the deep search beats the best within
   depth 3; misses: every point where the deep search beats Algorithm A)
 """
 import argparse, itertools, os, random, sys, time
@@ -53,11 +60,12 @@ def work(row):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--deep', required=True); ap.add_argument('--out', required=True)
-    ap.add_argument('--select', default='surface', choices=['surface', 'genuine', 'misses', 'sample'])
+    ap.add_argument('--select', default='surface', choices=['surface', 'genuine', 'misses', 'sample', 'keys'])
+    ap.add_argument('--keys', help='with --select keys: a file with one moduli-point key per line')
     ap.add_argument('--n', type=int, default=2000); ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--workers', type=int, default=os.cpu_count())
     a = ap.parse_args()
-    rows = []
+    rows = []; wanted = set(l.strip() for l in open(a.keys) if l.strip()) if a.select == 'keys' else None
     with open(a.deep) as f:
         cols = f.readline().rstrip('\n').split('\t'); ix = {c: i for i, c in enumerate(cols)}
         for line in f:
@@ -70,6 +78,7 @@ def main():
             if a.select == 'surface' and not on: continue
             if a.select == 'genuine' and not genuine: continue
             if a.select == 'misses' and not hb < ha: continue
+            if a.select == 'keys' and key not in wanted: continue
             rows.append((key, ha, hb, b3))
     if a.select == 'sample':
         random.Random(a.seed).shuffle(rows); rows = rows[:a.n]
