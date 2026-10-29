@@ -44,8 +44,9 @@ def work(row):
         tb, n = targeted(m4)
         m5 = local_search(tb, depth=3); best = m5 if height(m5) <= height(tb) else tb
         ok = int(gen.canonical(FI.inv(best)) == v)               # certificate: the repaired model lies in the class
+        status = 'ok' if ok else 'unverified'                    # a model that fails verification is rejected, never reported as ok
         return (f"{key}\t{h_alg}\t{h_best}\t{best_d3}\t{height(m4)}\t{height(tb)}\t{height(best)}\t{n}\t{time.time()-t:.2f}\t"
-                f"{ok}\t{','.join(map(str, best))}\tok\n")
+                f"{ok}\t{','.join(map(str, best))}\t{status}\n")
     except Exception as e:
         return f"{key}\t{h_alg}\t{h_best}\t{best_d3}\t\t\t\t\t{time.time()-t:.2f}\t\t\terror:{type(e).__name__}\n"
 
