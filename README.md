@@ -42,6 +42,7 @@ code/
               validate.py, depthlabel.py, run_census*.py, hard.py, fine.py   earlier label and validation scripts
   ml/         features.py           the 61 features of a moduli point
               analysis.ipynb        THE AUTHORITATIVE ANALYSIS: recomputes every number, table and figure of the paper
+              fig_surface_section.py   the schematic of Figure 1a
               archive/              superseded notebooks (experiments_E1_E2*, experiments_v3, experiments_v4); do not use
 run_slice7.sh                       0.1% sampling of the census shell 6 < H <= 7 during enumeration
 results/final_*                     THE AUTHORITATIVE RESULT SET, written by analysis.ipynb (tables, figures, held-out evaluations, numbers)
@@ -51,7 +52,9 @@ results/archive/                    superseded results: v3_* and v4_* tables, an
 ```
 
 The large data files are not in the repository: they are in the release **data-v1** (`gh release view data-v1` lists them,
-`gh release download data-v1` fetches them). The notebook expects them under `data/` and `results/` as below.
+`gh release download data-v1` fetches them). The notebook expects every file in the table below under `data/` or `results/`. In the
+repository itself are the `b3_all_*`, `b3_check_*`, `targeted_*`, `benchmark*` and `final_*` files and `extra_keys_B5.txt`; everything else in
+the table (the labels, the census files and samples, the `pipeline_*` and `deep5_*` runs, `start_check.tsv`) comes from the release.
 
 ## Data used by the paper
 
@@ -62,6 +65,7 @@ The large data files are not in the repository: they are in the release **data-v
 | `B6_shell56_uniform10k.tsv`, `B7s/sample7_classified.tsv` | `data/census/` | the held-out samples at 5 < H <= 6 (uniform) and 6 < H <= 7 (0.1% thinning) |
 | `pipeline_B5_v3.tsv` | `results/` | Algorithm A on the 61,725 points with H <= 5 |
 | `deep5_B5_v3_locus_all.tsv` | `results/` | the reference search on the same points |
+| `deep5_B5_v3_all.tsv`, `deep5_B5_v2.tsv`, `deep5_B5_v3.tsv` | `results/` | searches from the first-improvement variant's final model; historical controls only, but the notebook reads them |
 | `b3_all_B5.tsv`, `b3_all_B6u.tsv`, `b3_all_B7.tsv` | `results/` | Algorithm A's answer (`b3A`) at every point of the three samples |
 | `pipeline_B6_56u.tsv`, `deep5_B6_56u_locus.tsv`, `targeted_B6u.tsv` | `results/` | held-out shell 5 < H <= 6 |
 | `pipeline_B7_67.tsv`, `deep5_B7_67_locus.tsv`, `targeted_B7.tsv` | `results/` | held-out shell 6 < H <= 7 |
@@ -99,7 +103,7 @@ Then run `code/ml/analysis.ipynb` from top to bottom (two to three hours). It is
 to `results/final_*.csv`, the figures to `results/final_fig_*.pdf`, the held-out evaluations to `results/final_H56_evaluation.json`
 and `results/final_H67_evaluation.json`, and every number quoted in the text to `results/final_paper_numbers.json`. The figures of the
 paper are `final_fig_surface3d.pdf` (Figure 1b), `final_fig_surface_halves.pdf` (Figure 2) and `final_fig_halg_pred.pdf` (Figure 3);
-Figure 1a is a schematic drawn by hand. The held-out
+Figure 1a, a schematic, is drawn by `code/ml/fig_surface_section.py`, which reads its two rates from `final_paper_numbers.json`. The held-out
 shell 5 < H <= 6 is always the uniform sample (`*_B6_56u*`, `*_B6u*`); the files of the first, non-uniform sample
 (`pipeline_B6_56.tsv`, `deep5_B6_56_locus.tsv` in the release, `targeted_B6.tsv`, `b3_check_B6.tsv` in `results/archive/`) are
 superseded.
