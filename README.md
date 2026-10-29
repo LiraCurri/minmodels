@@ -35,11 +35,13 @@ code/
               classify5.py          fineness and stratum of census points
               validate.py, depthlabel.py, run_census*.py, hard.py, fine.py   earlier label and validation scripts
   ml/         features.py           the 61 features of a moduli point
-              experiments_v4.ipynb  recomputes every number, table and figure of the paper from the files below
-              experiments_v3.ipynb, experiments_E1_E2*.ipynb   superseded
+              analysis.ipynb        THE AUTHORITATIVE ANALYSIS: recomputes every number, table and figure of the paper
+              archive/              superseded notebooks (experiments_E1_E2*, experiments_v3, experiments_v4); do not use
 run_slice7.sh                       0.1% sampling of the census shell 6 < H <= 7 during enumeration
-results/                            tables written by the scripts and the notebook (v4_* are current; v3_* are superseded)
-results/archive/                    the first sample of 5 < H <= 6, which was not uniform (see README.txt there)
+results/final_*                     THE AUTHORITATIVE RESULT SET, written by analysis.ipynb (tables, figures, held-out evaluations, numbers)
+results/                            the stored runs the notebook reads (pipeline_*, deep5_*, targeted_*, b3_check_*, benchmark*)
+results/archive/                    superseded results: v3_* and v4_* tables, and the first sample of 5 < H <= 6, which was not
+                                    uniform (see README.txt there); none of them is used by the paper
 ```
 
 The large data files are not in the repository: they are in the release **data-v1** (`gh release view data-v1` lists them,
@@ -81,8 +83,14 @@ python3 code/checks/b3_check.py       --deep results/deep5_B6_56u_locus.tsv --ou
 python3 code/checks/benchmark.py      --deep results/deep5_B6_56u_locus.tsv --n 1000 --with-deep --workers 8 --out results/benchmark_B6u.tsv
 ```
 
-Then run `code/ml/experiments_v4.ipynb` from top to bottom (two to three hours). It writes every table to `results/v4_*.csv`,
-the figures to `results/v4_fig_*.pdf`, and the numbers quoted in the text to `results/v4_paper_numbers.json`.
+Then run `code/ml/analysis.ipynb` from top to bottom (two to three hours). It is the only analysis notebook: it writes every table
+to `results/final_*.csv`, the figures to `results/final_fig_*.pdf`, the held-out evaluations to `results/final_H56_evaluation.json`
+and `results/final_H67_evaluation.json`, and every number quoted in the text to `results/final_paper_numbers.json`. The figures of the
+paper are `final_fig_surface3d.pdf` (Figure 1b), `final_fig_surface_halves.pdf` (Figure 2) and `final_fig_halg_pred.pdf` (Figure 3);
+Figure 1a is a schematic drawn by hand. The held-out
+shell 5 < H <= 6 is always the uniform sample (`*_B6_56u*`, `*_B6u*`); the files of the first, non-uniform sample
+(`pipeline_B6_56.tsv`, `deep5_B6_56_locus.tsv` in the release, `targeted_B6.tsv`, `b3_check_B6.tsv` in `results/archive/`) are
+superseded.
 
 Other entry points:
 
@@ -97,7 +105,8 @@ Other entry points:
 - pipeline (no header): `key, H, status, h_descent, h_locus, h_alg, model (c0,...,c7), secs`.
 - reference search: `key, H, start, h_start, h_alg, status, depth_done, primes_used, primes_skipped, best_by_depth, nodes,
   nodes_to_best, h_best, improved, verified, path, best_model, secs`; `path` lists the moves (`T+`, `T-`, `S`, `N`, `p<p>a<a>`, `p<p>v`).
-- targeted repair: `key, h_alg, h_best, best_d3, h_step4, h_targeted, h_targeted_then_step5, candidates, secs, verified, model, status`.
+- targeted repair: `key, h_alg, h_best, best_d3, h_step4, h_targeted, h_targeted_then_step5, candidates, secs, verified, model, status`;
+  `status` is `ok` only if the repaired model passes verification (`verified = 1`), otherwise `unverified`, and such rows are never used.
 - corrected step 5: `key, h_alg, h_best, b3_ref, b3A1, b3A, primes_used, status`.
 - records: `key \t h \t stratum \t c0,...,c7`; classes: `key \t h_min \t stratum \t n_records`;
   perclass: `key \t h_min \t stratum \t n_hmin_reps \t res_hmin \t res_min \t hmin_model_is_resmin \t model`.
