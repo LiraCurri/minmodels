@@ -81,7 +81,7 @@ the table (the labels, the census files and samples, the `pipeline_*` and `deep5
 
 ## Requirements
 
-Python 3.12 with numpy, pandas, scikit-learn, matplotlib, sympy and cypari2; gcc for the C enumerators. The search scripts use
+Python 3.12 with numpy, scipy, pandas, scikit-learn, matplotlib, sympy, mpmath and cypari2 (the Python interface to PARI/GP, which it bundles); gcc for the C enumerators. The search scripts use
 `fork` and `SIGALRM`, so they run on Linux, macOS or WSL, not under native Windows; the notebook runs anywhere. The modules import
 each other by bare name; from the repository root set
 
