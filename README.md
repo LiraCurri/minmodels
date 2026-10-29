@@ -29,11 +29,13 @@ code/
               resmin.py             conjugation, tree moves, resultant-minimality test (step 2)
               reduce.py             steps 2-5: minimal-resultant locus, reduction at infinity, local search; small_model() runs
                                     Algorithm A with step 5 as published (local_search_best); step5='first' gives the first-improvement variant
+              step4_variants.py     step 4 variants for review M1: published precision (60 digits), the period-two covariant of Hutz and Stoll
               aplus.py              ALGORITHM A+ AS ONE FUNCTION: algorithm_a_plus(xi, triage, rule), every candidate verified;
                                     rule = classifier (as evaluated), exact (a multiple fixed point, xi1^3 = 6 xi2^2) or either
               perclass.py           per-class minimal model and off-locus flag
   checks/     run_pipeline.py       Algorithm A on a sample of census points (--step5 published | first) -> results/pipeline_*.tsv
               aplus_check.py        checks that algorithm_a_plus reproduces the stored evaluation of the paper (--rule as above)
+              step4_check.py        Algorithm A with each step-4 variant against the stored reference search -> results/step4_*.tsv
               multiplicity_check.py the multiple-fixed-point classes read off the invariants against exact factorisation (Section 6.5)
               verify_models.py      checks that every model of a pipeline file lies in its class
               deep_check.py         the depth-5 reference search from the step-4 model    -> results/deep5_*_locus*.tsv
@@ -116,7 +118,7 @@ the stored runs.
 Then run `code/ml/analysis.ipynb` from top to bottom (two to three hours). It is the only analysis notebook: it writes every table
 to `results/final_*.csv`, the figures to `results/final_fig_*.pdf`, the held-out evaluations to `results/final_H56_evaluation.json`
 and `results/final_H67_evaluation.json`, and every number quoted in the text to `results/final_paper_numbers.json`. The figures of the
-paper are `final_fig_surface3d.pdf` (Figure 1b), `final_fig_surface_halves.pdf` (Figure 2) and `final_fig_halg_pred.pdf` (Figure 3);
+paper are `final_fig_surface3d.pdf` (Figure 1b), `final_fig_surface_halves.pdf` (Figure 2), `final_fig_multiplicity.pdf` (Figure 3) and `final_fig_halg_pred.pdf` (Figure 4);
 Figure 1a, a schematic, is drawn by `code/ml/fig_surface_section.py`, which reads its two rates from `final_paper_numbers.json`. The held-out
 shell 5 < H <= 6 is always the uniform sample (`*_B6_56u*`, `*_B6u*`); the files of the first, non-uniform sample
 (`pipeline_B6_56.tsv`, `deep5_B6_56_locus.tsv` in the release, `targeted_B6.tsv`, `b3_check_B6.tsv` in `results/archive/`) are

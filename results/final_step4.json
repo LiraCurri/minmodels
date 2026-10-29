@@ -1,0 +1,18 @@
+{
+ "H<=5, locus": {
+  "points": 10556,
+  "phi2_stable": 0.9999
+ },
+ "5<H<=6, locus": {
+  "points": 938,
+  "phi2_stable": 1.0
+ },
+ "6<H<=7, locus": {
+  "points": 839,
+  "phi2_stable": 1.0
+ },
+ "H<=5, random control": {
+  "points": 2000,
+  "phi2_stable": 1.0
+ }
+}

@@ -1,0 +1,14 @@
+sample,fixed_points,points,misses_float,misses_hp,fixed_hp,new_hp,model_changed_hp,answer_changed_hp,misses_replace,fixed_replace,new_replace,model_changed_replace,answer_changed_replace,misses_add,fixed_add,new_add,model_changed_add,answer_changed_add
+"H<=5, locus",all,10556,691,687,4,0,75,7,631,65,5,1157,77,630,64,3,802,74
+"H<=5, locus",double,7283,150,147,3,0,37,5,127,26,3,781,30,127,25,2,530,28
+"H<=5, locus",triple,3273,541,540,1,0,38,2,504,39,2,376,47,503,39,1,272,46
+"5<H<=6, locus",all,938,89,89,1,1,19,3,79,13,3,106,17,79,13,3,84,16
+"5<H<=6, locus",double,755,58,59,0,1,12,2,52,9,3,89,13,52,9,3,71,12
+"5<H<=6, locus",triple,183,31,30,1,0,7,1,27,4,0,17,4,27,4,0,13,4
+"6<H<=7, locus",all,839,139,137,4,2,26,6,125,18,4,113,27,125,17,3,98,25
+"6<H<=7, locus",double,688,102,98,4,0,21,4,87,18,3,91,23,87,17,2,79,21
+"6<H<=7, locus",triple,151,37,39,0,2,5,2,38,0,1,22,4,38,0,1,19,4
+"H<=5, random control",all,2000,20,20,0,0,19,0,18,2,0,184,2,18,2,0,53,2
+"H<=5, random control",simple,1637,6,6,0,0,18,0,6,0,0,144,0,6,0,0,25,0
+"H<=5, random control",double,255,2,2,0,0,0,0,2,0,0,30,0,2,0,0,21,0
+"H<=5, random control",triple,108,12,12,0,0,1,0,10,2,0,10,2,10,2,0,7,2
