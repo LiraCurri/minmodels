@@ -1,0 +1,4 @@
+sample,misses,misses_corrected_step5,misses_repair,misses_triage,misses_triage_or_repair,misses_Aplus,left_after_fix,Aplus_on_left,genuine,genuine_corrected_step5,genuine_repair,genuine_triage,genuine_triage_or_repair,genuine_Aplus
+H<=5,1609,887,1246,1156,1458,1520,722,633,716,50,513,603,653,655
+"5<H<=6 (uniform, held out)",339,236,282,173,312,317,103,81,106,17,68,76,91,92
+6<H<=7 (held out),426,260,339,196,384,392,166,132,172,29,117,99,148,150
