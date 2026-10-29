@@ -1,0 +1,10 @@
+sample,triage,searched,misses,genuine,triage_alone_genuine
+H<=5,classifier,0.05,719/803,688/747,631
+H<=5,multiple fixed point,0.171,731/803,695/747,655
+H<=5,either,0.1775,738/803,700/747,665
+5<H<=6,classifier,0.0754,99/122,93/108,79
+5<H<=6,multiple fixed point,0.0938,104/122,94/108,79
+5<H<=6,either,0.1198,108/122,97/108,86
+6<H<=7,classifier,0.085,147/187,136/164,91
+6<H<=7,multiple fixed point,0.0839,162/187,149/164,126
+6<H<=7,either,0.123,166/187,152/164,135

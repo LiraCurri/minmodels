@@ -27,9 +27,14 @@ code/
               classes.py            in-memory class aggregation for small runs
   algorithm/  descent.py            step 1: explicit descent from a fine moduli point (PARI qfsolve)
               resmin.py             conjugation, tree moves, resultant-minimality test (step 2)
-              reduce.py             steps 2-5: minimal-resultant locus, reduction at infinity, local search; small_model()
+              reduce.py             steps 2-5: minimal-resultant locus, reduction at infinity, local search; small_model() runs
+                                    Algorithm A with step 5 as published (local_search_best); step5='first' gives the first-improvement variant
+              aplus.py              ALGORITHM A+ AS ONE FUNCTION: algorithm_a_plus(xi, triage, rule), every candidate verified;
+                                    rule = classifier (as evaluated), exact (a multiple fixed point, xi1^3 = 6 xi2^2) or either
               perclass.py           per-class minimal model and off-locus flag
-  checks/     run_pipeline.py       Algorithm A on a sample of census points             -> results/pipeline_*.tsv
+  checks/     run_pipeline.py       Algorithm A on a sample of census points (--step5 published | first) -> results/pipeline_*.tsv
+              aplus_check.py        checks that algorithm_a_plus reproduces the stored evaluation of the paper (--rule as above)
+              multiplicity_check.py the multiple-fixed-point classes read off the invariants against exact factorisation (Section 6.5)
               verify_models.py      checks that every model of a pipeline file lies in its class
               deep_check.py         the depth-5 reference search from the step-4 model    -> results/deep5_*_locus*.tsv
               targeted_check.py     the targeted repair (8,400 composite moves), verified  -> results/targeted_*.tsv
@@ -99,6 +104,15 @@ Below H = 5 the repair ran on the variant's misses, the surface and a sample; th
 `targeted_check.py --select keys --keys results/extra_keys_B5.txt --out results/targeted_B5_extra.tsv`. The notebook stops with an assertion
 if any miss of Algorithm A lacks a verified repair run.
 
+The stored `pipeline_*.tsv` files were produced with the first-improvement variant (`--step5 first`); Algorithm A's own answers and verified
+models are those of `b3_all_*.tsv`.
+
+**Algorithm A+ as a program.** `code/algorithm/aplus.py` runs Algorithm A+ on one point
+(`python3 code/algorithm/aplus.py --key 23:0:0:22:-32:-128 --triage results/final_triage_classifier.joblib`), using the classifier and threshold
+that `analysis.ipynb` saves. `--rule exact` selects the points for the deep search by the exact rule of Section 6.5 instead (a multiple fixed
+point, no classifier needed), and `--rule either` by either rule. `code/checks/aplus_check.py` runs it on a held-out sample and checks that every component and the answer agree with
+the stored runs.
+
 Then run `code/ml/analysis.ipynb` from top to bottom (two to three hours). It is the only analysis notebook: it writes every table
 to `results/final_*.csv`, the figures to `results/final_fig_*.pdf`, the held-out evaluations to `results/final_H56_evaluation.json`
 and `results/final_H67_evaluation.json`, and every number quoted in the text to `results/final_paper_numbers.json`. The figures of the
@@ -123,7 +137,8 @@ Other entry points:
   nodes_to_best, h_best, improved, verified, path, best_model, secs`; `path` lists the moves (`T+`, `T-`, `S`, `N`, `p<p>a<a>`, `p<p>v`).
 - targeted repair: `key, h_alg, h_best, best_d3, h_step4, h_targeted, h_targeted_then_step5, candidates, secs, verified, model, status`;
   `status` is `ok` only if the repaired model passes verification (`verified = 1`), otherwise `unverified`, and such rows are never used.
-- step 5 (`b3_check.py`): `key, h_alg, h_best, b3_ref, b3A1, b3A, primes_used, status`; `b3A` is Algorithm A's answer (step 5 as published),
+- step 5 (`b3_check.py`): `key, h_alg, h_best, b3_ref, b3A1, b3A, primes_used, model, verified, status`; `model` is Algorithm A's model,
+  verified by recomputing its invariants (`status` is `ok` only if `verified = 1`); `b3A` is Algorithm A's answer (step 5 as published),
   `b3A1` the best of a single depth-3 neighbourhood with step 5's moves, `b3_ref` the same with the reference search's moves, `h_alg` the variant's answer.
 - records: `key \t h \t stratum \t c0,...,c7`; classes: `key \t h_min \t stratum \t n_records`;
   perclass: `key \t h_min \t stratum \t n_hmin_reps \t res_hmin \t res_min \t hmin_model_is_resmin \t model`.

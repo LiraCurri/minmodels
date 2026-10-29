@@ -17,23 +17,9 @@ import argparse, os, random, sys, time
 from multiprocessing import Pool
 
 def local_search_best(q, depth=3):
-    from reduce import conj, height, pmoves, GENS
-    moves = GENS[:4] + pmoves(2) + pmoves(3); best = q; nodes = 0
-    while True:
-        frontier = [best]; seen = {tuple(best)}; cand = best
-        for _ in range(depth):
-            nxt = []
-            for s in frontier:
-                for M in moves:
-                    c = conj(s, *M); t = tuple(c)
-                    if t in seen: continue
-                    seen.add(t); nxt.append(c)
-                    if height(c) < height(cand): cand = c
-            frontier = nxt
-        nodes += len(seen) - 1
-        if height(cand) >= height(best): return best, nodes
-        best = cand
-
+    """Step 5 as published; the implementation lives in reduce.py (this name is kept for older scripts)."""
+    from reduce import local_search_best as f
+    return f(q, depth)
 def work(args):
     key, src, with_deep = args
     try:

@@ -88,7 +88,9 @@ def reduce_inf(q):
             if height(c)<height(best): best=c
     return best
 def local_search(q,depth=2):
-    """step 5: BFS over SL2 moves and p-adic conjugations p=2,3, repeat while height decreases"""
+    """First-improvement variant of step 5 (our first implementation; not the published rule): breadth-first over the eleven moves
+    (z+1, z-1, -1/z, -z and the seven conjugations at p = 2, 3), and at the first depth containing a smaller model, move to the last such
+    model found there; repeat while the height decreases. Kept for the comparison in Section 5.1 and as the final search of the repair."""
     best=q; moves=GENS[:4]+pmoves(2)+pmoves(3)
     while True:
         frontier=[best]; seen={tuple(best)}; found=None
@@ -104,6 +106,25 @@ def local_search(q,depth=2):
             if found: break
         if found is None: return best
         best=found
+def local_search_best(q, depth=3):
+    """Step 5 as published in [m3, Alg. 7.1]: search the whole depth-3 neighbourhood with the eleven moves (z+1, z-1, -1/z, -z and the
+    seven conjugations at p = 2, 3), keep the smallest model found, and repeat from it while the naive height decreases. Terminates because
+    every repetition lowers a positive integer. Returns (model, number of models examined)."""
+    moves = GENS[:4] + pmoves(2) + pmoves(3); best = q; nodes = 0
+    while True:
+        frontier = [best]; seen = {tuple(best)}; cand = best
+        for _ in range(depth):
+            nxt = []
+            for s in frontier:
+                for M in moves:
+                    c = conj(s, *M); t = tuple(c)
+                    if t in seen: continue
+                    seen.add(t); nxt.append(c)
+                    if height(c) < height(cand): cand = c
+            frontier = nxt
+        nodes += len(seen) - 1
+        if height(cand) >= height(best): return best, nodes
+        best = cand
 def bad_primes(q):
     """primes p with p^6 | Res(q), found by factoring Res with PARI"""
     import cypari2; pari=cypari2.Pari()
@@ -111,8 +132,10 @@ def bad_primes(q):
     if R==1: return []
     F=pari.factor(R)
     return [int(F[0][i]) for i in range(len(F[0])) if int(F[1][i])>=6]
-def small_model(q, use_local=True):
-    """steps 2-5 of Algorithm 8.1 from an arbitrary model q of the class"""
+def small_model(q, use_local=True, step5='published'):
+    """Steps 2-5 of Algorithm A = [m3, Alg. 7.1] from an arbitrary model q of the class. Returns (model, height after step 4).
+    use_local=False stops after step 4. step5='published' (default) is step 5 as published (local_search_best); step5='first' is the
+    first-improvement variant (local_search) that produced the h_alg column of the stored pipeline and deep-search files."""
     m=q
     for p in bad_primes(q): m=descend(m,p)
     R=abs(FI.I6(m))
@@ -137,7 +160,10 @@ def small_model(q, use_local=True):
         r=reduce_inf(c)
         if best is None or height(r)<height(best): best=r
     h_locus=height(best)
-    if use_local: best=local_search(best, depth=3)   # Alg. 7.1(5): depth 3
+    if use_local:
+        if step5 == 'published': best = local_search_best(best, depth=3)[0]      # [m3, Alg. 7.1(5)]
+        elif step5 == 'first': best = local_search(best, depth=3)                # first-improvement variant
+        else: raise ValueError(f"step5 must be 'published' or 'first', not {step5!r}")
     return best, h_locus
 def scramble(q, size=12, rng=random):
     while True:

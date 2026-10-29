@@ -402,6 +402,77 @@
   "ablation_all": "triage 102, repair 112 of 187"
  },
  "repair_coverage_H5": "803/803",
+ "census_weighted": {
+  "census_points": {
+   "4-5": 6895580,
+   "3-4": 828108,
+   "2-3": 81000,
+   "H<=2": 1725
+  },
+  "outer_shell_share": 0.883,
+  "miss_rate": 0.0119,
+  "genuine_rate": 0.0109,
+  "genuine_share_surface": 0.459,
+  "genuine_share_double": 0.361,
+  "genuine_share_locus": 0.819,
+  "points_share_surface": 0.0299,
+  "points_share_double": 0.1091,
+  "points_share_locus": 0.139
+ },
+ "multiple_fp": {
+  "H<=5": {
+   "locus_share": 0.171,
+   "double_share": 0.118,
+   "auc_multiplicity": 0.893
+  },
+  "5<H<=6": {
+   "locus_share": 0.0938,
+   "double_share": 0.0755,
+   "auc_multiplicity": 0.827
+  },
+  "6<H<=7": {
+   "locus_share": 0.0839,
+   "double_share": 0.0688,
+   "auc_multiplicity": 0.85
+  },
+  "halo_all": [
+   0.0169,
+   0.0048,
+   0.0046,
+   0.0022,
+   0.0012,
+   0.002
+  ],
+  "halo_without_double": [
+   0.0005,
+   0.0018,
+   0.0037,
+   0.0022,
+   0.0013,
+   0.0016
+  ],
+  "step4_over_A_median": {
+   "simple": 1.0,
+   "double": 1.038,
+   "triple": 1.018
+  },
+  "time_deep5_B5_v3_locus_all.tsv": {
+   "points": 1000,
+   "A": 0.402,
+   "searched_exact": 0.179,
+   "Aplus_classifier": 2.06,
+   "Aplus_exact": 2.67,
+   "Aplus_either": 2.89
+  },
+  "time_deep5_B6_56u_locus.tsv": {
+   "points": 1000,
+   "A": 0.555,
+   "searched_exact": 0.086,
+   "Aplus_classifier": 1.99,
+   "Aplus_exact": 1.57,
+   "Aplus_either": 2.06
+  }
+ },
  "primes31": {
   "R2_D": 0.465,
   "R2_E": 0.538,

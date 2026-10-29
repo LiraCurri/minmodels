@@ -19,6 +19,7 @@ import cypari2   # imported before our SIGALRM handler: cypari2 (cysignals) inst
 TIMEOUT = 600
 class Timeout(Exception):
     pass
+STEP5 = 'published'
 def _alarm(signum, frame):
     raise Timeout()
 
@@ -34,7 +35,7 @@ def work(item):
         q = descend(xi)
         if q is None:
             return f"{key}\t{H}\tdescent_failed\t\t\t\t\t{time.time()-t:.3f}\n"
-        b, hl = small_model(q)
+        b, hl = small_model(q, step5=STEP5)
         return f"{key}\t{H}\tok\t{height(q)}\t{hl}\t{height(b)}\t{','.join(map(str, b))}\t{time.time()-t:.3f}\n"
     except (Timeout, KeyboardInterrupt):   # inside PARI calls cysignals raises AlarmInterrupt, a KeyboardInterrupt
         return f"{key}\t{H}\ttimeout\t\t\t\t\t{time.time()-t:.3f}\n"
@@ -52,8 +53,10 @@ def main():
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--timeout', type=int, default=600)
     ap.add_argument('--min-h', type=float, default=0.0, help='use only points with H > min-h (e.g. 5 for the shell 5 < H <= 6)')
+    ap.add_argument('--step5', default='published', choices=['published', 'first'],
+                    help="step 5 of Algorithm A: 'published' (default), or 'first', the first-improvement variant that produced the stored pipeline_*.tsv files")
     a = ap.parse_args()
-    global TIMEOUT; TIMEOUT = a.timeout
+    global TIMEOUT, STEP5; TIMEOUT = a.timeout; STEP5 = a.step5
 
     shells = {0: [], 1: [], 2: [], 3: []}
     opener = gzip.open if a.census.endswith('.gz') else open
