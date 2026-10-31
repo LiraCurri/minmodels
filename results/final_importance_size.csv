@@ -1,19 +1,19 @@
 points,group,R2_drop,sd
-all,valuations at 2,0.507,0.009
-all,valuations at 3,0.112,0.003
-all,"m12, I6 sizes",0.099,0.003
-all,sizes (signed logs),0.063,0.002
-all,"valuations at 5, 7",0.063,0.001
-all,log H,0.027,0.002
-all,weight-zero coordinates,0.024,0.001
-all,residues,0.015,0.001
+all,valuations at 2,0.495,0.008
+all,valuations at 3,0.113,0.003
+all,"m12, I6 sizes",0.093,0.003
+all,sizes (signed logs),0.061,0.002
+all,"valuations at 5, 7",0.059,0.001
+all,log H,0.029,0.002
+all,weight-zero coordinates,0.022,0.001
+all,residues,0.014,0.001
 all,signs,0.0,0.0
-H<=4,valuations at 2,0.577,0.009
-H<=4,valuations at 3,0.123,0.002
-H<=4,"m12, I6 sizes",0.099,0.004
-H<=4,sizes (signed logs),0.077,0.002
-H<=4,"valuations at 5, 7",0.063,0.002
-H<=4,weight-zero coordinates,0.021,0.0
+H<=4,valuations at 2,0.583,0.009
+H<=4,valuations at 3,0.124,0.001
+H<=4,"m12, I6 sizes",0.098,0.003
+H<=4,sizes (signed logs),0.081,0.002
+H<=4,"valuations at 5, 7",0.067,0.003
+H<=4,weight-zero coordinates,0.021,0.001
 H<=4,log H,0.019,0.002
-H<=4,residues,0.015,0.0
+H<=4,residues,0.016,0.001
 H<=4,signs,0.0,0.0

@@ -2,7 +2,7 @@
 
 The cusp t5^2 = -t4^3/2, its two branches (xi5 > 0: imaginary attracting directions; xi5 < 0: real ones) and the cusp line xi4 = xi5 = 0.
 The two rates are the genuine-miss rates of Algorithm A on the two halves in the sample with H <= 5
-(results/final_paper_numbers.json: surface_xi5_pos 67/1542 = 4.3%, surface_xi5_neg 448/1523 = 29%).
+(results/final_paper_numbers.json: surface_xi5_pos 84/1542 = 5.4%, surface_xi5_neg 469/1523 = 31%).
 Usage: python3 code/ml/fig_surface_section.py [output.pdf]
 """
 import sys, json, os

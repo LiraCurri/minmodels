@@ -1,6 +1,6 @@
 # minmodels
 
-Code and results for the paper *Where the search for minimal models fails: cubic rational maps with a triple fixed point*
+Code and results for the paper *Where models of minimal height are hard to find: cubic rational maps with a multiple fixed point*
 (E. Shaska). Given a rational point P of the moduli space M3 of cubic rational maps over Q, the problem is to find a map in the
 class of P with the smallest possible integer coefficients. Algorithm A (the explicit descent, minimisation, reduction and local
 search of the M3 paper, Alg. 7.1) returns an upper bound h_alg for the minimal height. This repository measures where it fails,
@@ -11,6 +11,14 @@ neighbourhood and repeats while the height decreases. The `h_alg` column of the 
 answer of our first implementation, whose step 5 moved at the first depth containing a smaller model (the "first-improvement variant").
 Algorithm A's own answer is the column `b3A` of `results/b3_all_*.tsv` (from `b3_check.py --all`), and `analysis.ipynb` uses it
 everywhere; the variant appears in the paper only as a labelled comparison.
+
+**Step 4 as in arXiv v1.** All stored runs follow step 4 of Algorithm 7.1 as specified in arXiv:2610.33990v1 (`reduce.py`, `STEP4 = 'v1'`):
+the covariant point built from the roots of the fixed-point quartic is not used when the quartic has a repeated root (decided exactly by its
+discriminant), and the covariant points are computed with 60 significant digits when a coefficient exceeds 1e9. An earlier implementation
+(`STEP4 = 'float'`) used that point at repeated roots too, with a cutoff, in double precision; the runs made with it were rebased to v1 by
+`rebase_v1.py` and `rebase_v1_extra.py` (only the points whose step-4 model changes were recomputed, with the same workers), and the pre-rebase
+files are kept in `results/archive_float/` with the rebase's working files in `results/rebase_v1/`. The other result files (`start_check.tsv`,
+`benchmark*.tsv`, `step4_*.tsv`) were rerun under v1.
 
 Everything here is computed from the formulas of Badr–Shaska–Shaska (invariants, strata) and of the M3 paper (canonical
 representatives, Algorithm A), independently of the production code of those papers. Every model reported as an improvement is
@@ -29,13 +37,16 @@ code/
               resmin.py             conjugation, tree moves, resultant-minimality test (step 2)
               reduce.py             steps 2-5: minimal-resultant locus, reduction at infinity, local search; small_model() runs
                                     Algorithm A with step 5 as published (local_search_best); step5='first' gives the first-improvement variant
-              step4_variants.py     step 4 variants for review M1: published precision (60 digits), the period-two covariant of Hutz and Stoll
+              step4_variants.py     step 4 variants for the step-4 experiment: the earlier implementation ('float'), 60 digits, the period-two
+                                    covariant of Hutz and Stoll; 'v1' is step 4 of reduce.py as in arXiv v1
               aplus.py              ALGORITHM A+ AS ONE FUNCTION: algorithm_a_plus(xi, triage, rule), every candidate verified;
                                     rule = classifier (as evaluated), exact (a multiple fixed point, xi1^3 = 6 xi2^2) or either
               perclass.py           per-class minimal model and off-locus flag
   checks/     run_pipeline.py       Algorithm A on a sample of census points (--step5 published | first) -> results/pipeline_*.tsv
               aplus_check.py        checks that algorithm_a_plus reproduces the stored evaluation of the paper (--rule as above)
               step4_check.py        Algorithm A with each step-4 variant against the stored reference search -> results/step4_*.tsv
+              rebase_v1.py          rebase of the stored runs to step 4 as in arXiv v1 (detect the changed step-4 models, recompute, merge)
+              rebase_v1_extra.py    the H <= 5 part of the rebase: the pipeline file and the misses without a repair row
               multiplicity_check.py the multiple-fixed-point classes read off the invariants against exact factorisation (Section 6.5)
               verify_models.py      checks that every model of a pipeline file lies in its class
               deep_check.py         the depth-5 reference search from the step-4 model    -> results/deep5_*_locus*.tsv
@@ -56,6 +67,9 @@ results/final_*                     THE AUTHORITATIVE RESULT SET, written by ana
 results/                            the stored runs the notebook reads (pipeline_*, deep5_*, targeted_*, b3_check_*, benchmark*)
 results/archive/                    superseded results: v3_* and v4_* tables, and the first sample of 5 < H <= 6, which was not
                                     uniform (see README.txt there); none of them is used by the paper
+results/archive_float/              the result files before the rebase to arXiv v1 (step 4 as in the earlier implementation); not used by the paper
+results/rebase_v1/                  the rebase's working files: detect_*.tsv (step-4 heights under both implementations, per point) and
+                                    recompute_*.tsv (the recomputed rows)
 ```
 
 The large data files are not in the repository: they are in the release **data-v1** (`gh release view data-v1` lists them,

@@ -16,9 +16,10 @@ answer of Algorithm A (b3A) and best height of the reference search (h_best), so
 """
 import argparse, os, random, sys, time
 from multiprocessing import Pool
-VARIANTS = ['float', 'hp', 'replace', 'add']
+VARIANTS = ['v1', 'float', 'hp', 'replace', 'add']          # v1, step 4 of [m3, arXiv v1], is Algorithm A as used; the others are compared with it
+OTHERS = VARIANTS[1:]
 COLS = ['key', 'mult', 'h_A_stored', 'h_best'] + [f'h4_{v}' for v in VARIANTS] + [f'hA_{v}' for v in VARIANTS] + \
-       ['m4_differs_hp', 'm4_differs_replace', 'm4_differs_add', 'phi2_stable', 'verified', 'secs', 'status']
+       [f'm4_differs_{v}' for v in OTHERS] + ['phi2_stable', 'verified', 'secs', 'status']
 
 def mult(v):
     return 2 if (v[1] == 0 and v[2] == 0) else (1 if v[1] ** 3 == 6 * v[2] ** 2 else 0)
@@ -32,14 +33,14 @@ def work(row):
         for var in VARIANTS: m4[var], _ = V.small_model_variant(q, var)
         verified = 1
         for var in VARIANTS:
-            if var != 'float' and m4[var] == m4['float']: out[var] = out['float']; continue
+            if var != 'v1' and m4[var] == m4['v1']: out[var] = out['v1']; continue
             mA, _ = R.local_search_best(m4[var], 3)
             verified &= int(gen.canonical(FI.inv(mA)) == v); out[var] = R.height(mA)
-        stable = int(V.is_stable(V.phi2_star(m4['float'])))
+        stable = int(V.is_stable(V.phi2_star(m4['v1'])))
         vals = [key, mult(v), hA_stored, h_best] + [R.height(m4[x]) for x in VARIANTS] + [out[x] for x in VARIANTS] + \
-               [int(m4[x] != m4['float']) for x in ('hp', 'replace', 'add')] + [stable, verified, f'{time.time()-t:.2f}', 'ok' if verified else 'unverified']
+               [int(m4[x] != m4['v1']) for x in OTHERS] + [stable, verified, f'{time.time()-t:.2f}', 'ok' if verified else 'unverified']
     except Exception as e:
-        vals = [key, mult(v), hA_stored, h_best] + [''] * (2 * len(VARIANTS) + 5) + [f'{time.time()-t:.2f}', f'error:{type(e).__name__}']
+        vals = [key, mult(v), hA_stored, h_best] + [''] * (2 * len(VARIANTS) + len(OTHERS) + 2) + [f'{time.time()-t:.2f}', f'error:{type(e).__name__}']
     return '\t'.join(map(str, vals)) + '\n'
 
 def main():
@@ -72,9 +73,9 @@ def main():
     print(f'finished in {(time.time()-t0)/60:.1f} min; {len(t)} points ok, Phi_2^* stable on {t.phi2_stable.mean():.1%}')
     for var in VARIANTS:
         miss = t.h_best < t[f'hA_{var}']; beats = t[f'hA_{var}'] < t.h_best
-        diff = '' if var == 'float' else f', step-4 model differs on {int(t[f"m4_differs_{var}"].sum())}'
+        diff = '' if var == 'v1' else f', step-4 model differs from v1 on {int(t[f"m4_differs_{var}"].sum())}'
         print(f'{var:8s} misses {int(miss.sum())}/{len(t)} ({miss.mean():.2%}), below the reference on {int(beats.sum())}{diff}')
-    print(f'float reproduces the stored answer of Algorithm A on {int((t.hA_float == t.h_A_stored).sum())}/{len(t)}')
+    print(f'v1 reproduces the stored answer of Algorithm A on {int((t.hA_v1 == t.h_A_stored).sum())}/{len(t)}')
 
 if __name__ == '__main__':
     main()

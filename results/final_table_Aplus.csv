@@ -1,4 +1,4 @@
 sample,misses,misses_repair,misses_triage,misses_Aplus,genuine,genuine_repair,genuine_triage,genuine_Aplus,misses_first_improvement
-H<=5,803,562,662,719,747,561,631,688,1609
-"5<H<=6 (uniform, held out)",122,72,85,99,108,72,79,93,339
-6<H<=7 (held out),187,112,102,147,164,112,91,136,426
+H<=5,836,545,686,742,782,544,659,715,1646
+"5<H<=6 (uniform, held out)",130,76,92,106,117,76,84,98,336
+6<H<=7 (held out),188,110,102,147,166,110,92,137,421

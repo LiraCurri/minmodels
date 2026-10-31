@@ -1,56 +1,56 @@
 {
  "points": 10000,
  "searched": 10000,
- "misses": 187,
- "genuine": 164,
+ "misses": 188,
+ "genuine": 166,
  "truncated": 0.043,
  "prime_above_13": 0.341,
  "median_h_alg": 144.0,
- "reference_larger_than_A": 1,
+ "reference_larger_than_A": 3,
  "surface_share": 0.0151,
- "surface_genuine": 30,
- "rate_on": 0.199,
- "rate_off": 0.0136,
+ "surface_genuine": 33,
+ "rate_on": 0.219,
+ "rate_off": 0.0135,
  "halves": {
-  "xi5<0": "14/63",
-  "xi5>0": "16/87"
+  "xi5<0": "15/63",
+  "xi5>0": "18/87"
  },
  "all_AUC": [
-  0.873,
-  0.843,
-  0.896
+  0.881,
+  0.853,
+  0.906
  ],
- "all_AP": 0.167,
+ "all_AP": 0.187,
  "all_capture": {
-  "top 5%": 0.476,
-  "top 10%": 0.599
+  "top 5%": 0.489,
+  "top 10%": 0.66
  },
  "genuine_AUC": [
-  0.864,
-  0.833,
-  0.894
+  0.878,
+  0.854,
+  0.905
  ],
- "genuine_AP": 0.162,
+ "genuine_AP": 0.174,
  "genuine_capture": {
-  "top 5%": 0.457,
-  "top 10%": 0.573
+  "top 5%": 0.554,
+  "top 10%": 0.645
  },
  "off_AUC": [
-  0.83,
-  0.794,
-  0.856
+  0.803,
+  0.759,
+  0.841
  ],
- "flagged": 0.085,
+ "flagged": 0.0509,
  "repair_verified": {
   "1": 10000
  },
  "repair_candidates": [
   8400
  ],
- "repair_larger_than_A": 25,
- "misses_first_improvement": 426,
- "Aplus_all": "147/187",
- "Aplus_genuine": "136/164",
- "ablation_genuine": "triage 91, repair 112 of 164",
- "ablation_all": "triage 102, repair 112 of 187"
+ "repair_larger_than_A": 38,
+ "misses_first_improvement": 421,
+ "Aplus_all": "147/188",
+ "Aplus_genuine": "137/166",
+ "ablation_genuine": "triage 92, repair 110 of 166",
+ "ablation_all": "triage 102, repair 110 of 188"
 }

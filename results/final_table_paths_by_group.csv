@@ -1,4 +1,4 @@
 group,genuine,depth4,depth5,uses_prime_5_to_13,uses_p2_or_p3,only_z_pm1_inv_neg,mean_translations,mean_inversions,mean_p23,median_h4_over_best_misses,median_h4_over_best_others
-off the surface,232,0.871,0.129,0.138,1.0,0.0,0.99,0.72,1.93,1.43,1.0
-"surface, xi5 < 0",448,0.328,0.672,0.027,0.984,0.0,1.01,1.07,2.53,1.16,1.0
-"surface, xi5 > 0",67,0.687,0.313,0.0,1.0,0.0,0.15,0.72,2.69,1.24,1.12
+off the surface,229,0.852,0.148,0.14,0.991,0.004,0.87,0.84,1.91,1.44,1.0
+"surface, xi5 < 0",469,0.365,0.635,0.032,0.979,0.0,0.99,1.12,2.45,1.15,1.0
+"surface, xi5 > 0",84,0.69,0.31,0.0,1.0,0.0,0.17,0.85,2.62,1.23,1.12

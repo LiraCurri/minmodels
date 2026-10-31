@@ -195,7 +195,11 @@ def reduce_inf_variant(q, points_fn, fundamental_fn):
 
 def small_model_variant(q, variant='float'):
     """steps 2-4 of Algorithm A with the given step 4: 'float' (reduce.py), 'hp', 'replace', 'add'. Returns (model, height after step 4)."""
-    if variant == 'float': return R.small_model(q, use_local=False)
+    if variant in ('float', 'v1'):                                   # step 4 of reduce.py, in the implementation before the rebase or as in arXiv v1
+        saved = R.STEP4; R.STEP4 = variant
+        try: return R.small_model(q, use_local=False)
+        finally: R.STEP4 = saved
+    saved = R.STEP4; R.STEP4 = 'float'                              # the other variants change only the covariant points of the float implementation
     fns = {'hp': (covariant_points_hp, to_fundamental_hp),
            'replace': (lambda m: covariant_points_phi2(m, 'replace'), R.to_fundamental),
            'add': (lambda m: covariant_points_phi2(m, 'add'), R.to_fundamental)}[variant]
@@ -204,4 +208,4 @@ def small_model_variant(q, variant='float'):
     try:
         return R.small_model(q, use_local=False)
     finally:
-        R.reduce_inf = original
+        R.reduce_inf = original; R.STEP4 = saved

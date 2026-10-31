@@ -66,11 +66,41 @@ def to_fundamental(z):
 def height(q): return max(abs(v) for v in q)
 GENS=[(1,1,0,1),(1,-1,0,1),(0,-1,1,0),(-1,0,0,1),(1,0,1,1),(1,0,-1,1)]
 def pmoves(p): return [(p,a,0,1) for a in range(p)]+[(1,0,0,p)]
+# Step 4 follows [m3, arXiv:2610.33990v1, Alg. 7.1(4)] by default (STEP4 = 'v1'): the point built from the roots of the fixed-point quartic I is
+# used only when I has no repeated root, decided exactly by its discriminant, and the covariant points are computed with 60 significant digits
+# when a coefficient exceeds 1e9. STEP4 = 'float' is the implementation used for the runs before the rebase to arXiv v1: double precision, and that
+# point always used, with |I'(alpha)| bounded below by 1e-12.
+STEP4 = 'v1'
+
+def quartic_repeated_root(I):
+    """True when the binary quartic I (coefficients of x^4 .. y^4, integers) has a repeated root, at infinity included: 4 i^3 = j^2 for its
+    classical invariants i, j (Janson, Sec. 9), i.e. its discriminant vanishes"""
+    a0, a1, a2, a3, a4 = (int(v) for v in I)
+    i = 12*a0*a4 - 3*a1*a3 + a2*a2
+    j = 72*a0*a2*a4 - 27*a0*a3*a3 - 27*a1*a1*a4 + 9*a1*a2*a3 - 2*a2**3
+    return 4*i**3 == j*j
+
+def covariant_points_v1(q):
+    """step 4's covariant points as specified in [m3, arXiv v1, Alg. 7.1(4)]. Returns (points, the function moving a point into the fundamental domain)."""
+    import mpmath as mp
+    import step4_variants as V
+    use_mp = height(q) > 10**9
+    with mp.workdps(V.HP_DIGITS):
+        I, quads = V._quads(q)
+        pts = V._quad_points(quads, use_mp)
+        if not quartic_repeated_root(I):
+            z = V._julia_point_I(I, use_mp)
+            if z is not None: pts.append(z)
+    return pts, (V.to_fundamental_hp if use_mp else to_fundamental)
+
 def reduce_inf(q):
     """step 4: move covariant points into the fundamental domain, then greedy + short words"""
     best=q
-    for z in covariant_points(q):
-        M=to_fundamental(z)
+    if STEP4 == 'v1': pts, fundamental = covariant_points_v1(q)
+    elif STEP4 == 'float': pts, fundamental = covariant_points(q), to_fundamental
+    else: raise ValueError(f"STEP4 must be 'v1' or 'float', not {STEP4!r}")
+    for z in pts:
+        M=fundamental(z)
         for cand in (conj(q,*M), conj(q,M[3],-M[1],-M[2],M[0])):
             if height(cand)<height(best): best=cand
     improved=True
