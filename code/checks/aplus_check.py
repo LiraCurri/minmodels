@@ -32,6 +32,7 @@ def main():
     ap.add_argument('--b3', required=True); ap.add_argument('--targeted', required=True); ap.add_argument('--deep', required=True)
     ap.add_argument('--triage', help='needed for --rule classifier and either'); ap.add_argument('--rule', default='classifier', choices=['classifier', 'exact', 'either'])
     ap.add_argument('--n', type=int, default=200); ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--flags', help="results/final_flags_heldout.csv: the classifier's decisions stored by the notebook, compared with the ones made here")
     ap.add_argument('--max-misses', type=int, default=None, help='include at most this many misses (default: all)')
     ap.add_argument('--workers', type=int, default=os.cpu_count())
     a = ap.parse_args()
@@ -47,6 +48,14 @@ def main():
     print(f'{len(sel)} points: {len(misses)} misses of Algorithm A and {min(a.n, len(rest))} others', file=sys.stderr); t0 = time.time()
     bad = []; agree = dict(A=0, repair=0, deep=0, answer=0); flagged = 0; errors = 0
     if a.rule != 'exact' and not a.triage: ap.error('--triage is needed for this rule')
+    stored_flags = None; flag_agree = 0; thr = None
+    if a.triage:
+        from aplus import load_triage
+        thr = load_triage(a.triage)['threshold']
+    if a.flags:                                                     # the notebook's own record of the classifier's decisions, point by point
+        fl = pd.read_csv(a.flags, dtype={'key': str}); stored_flags = dict(zip(fl.key, fl.flagged.astype(bool)))
+        missing = [k for k in sel if k not in stored_flags]
+        if missing: ap.error(f'{len(missing)} selected points are not in {a.flags}')
     with Pool(a.workers, initializer=init, initargs=(a.triage, a.rule), maxtasksperchild=50) as pool:
         for i, (k, h, info, err) in enumerate(pool.imap_unordered(work, sel, chunksize=2), 1):
             if err: errors += 1; bad.append((k, err)); continue
@@ -55,13 +64,18 @@ def main():
             agree['A'] += info['h_A'] == hA; agree['repair'] += info['h_repair'] == hr
             if info['flagged']: flagged += 1; agree['deep'] += info['h_deep'] == hb
             agree['answer'] += h == exp
+            cls_here = (info.get('score') is not None and info['score'] >= thr) if a.rule != 'exact' else None
+            if stored_flags is not None and a.rule != 'exact':
+                if cls_here == stored_flags[k]: flag_agree += 1
+                else: bad.append((k, dict(classifier_decision=cls_here, stored_decision=stored_flags[k], score=info.get('score'))))
             if h != exp or info['h_A'] != hA or info['h_repair'] != hr or (info['flagged'] and info['h_deep'] != hb) or info['rejected']:
                 bad.append((k, dict(answer=h, expected=exp, **{x: info.get(x) for x in ('h_A', 'h_repair', 'h_deep', 'flagged', 'rejected')},
                                     stored=dict(A=hA, repair=hr, deep=hb))))
             if i % 50 == 0: print(f'{i}/{len(sel)}  {(time.time()-t0)/60:.1f} min', file=sys.stderr)
     n = len(sel) - errors
     print(f'{n} points checked ({errors} errors), {flagged} flagged: Algorithm A agrees on {agree["A"]}, the repair on {agree["repair"]}, '
-          f'the deep search on {agree["deep"]} of {flagged}, and the answer of A+ equals the stored minimum on {agree["answer"]}')
+          f'the deep search on {agree["deep"]} of {flagged}, and the answer of A+ equals the stored minimum on {agree["answer"]}'
+          + (f'; the classifier decision agrees with the stored one on {flag_agree} of {n}' if stored_flags is not None and a.rule != 'exact' else ''))
     for k, d in bad[:20]: print('  differs:', k, d)
 
 if __name__ == '__main__':

@@ -43,7 +43,9 @@ code/
                                     rule = classifier (as evaluated), exact (a multiple fixed point, xi1^3 = 6 xi2^2) or either
               perclass.py           per-class minimal model and off-locus flag
   checks/     run_pipeline.py       Algorithm A on a sample of census points (--step5 published | first) -> results/pipeline_*.tsv
-              aplus_check.py        checks that algorithm_a_plus reproduces the stored evaluation of the paper (--rule as above)
+              aplus_check.py        checks that algorithm_a_plus reproduces the stored evaluation of the paper (--rule as above); with
+                                    --flags results/final_flags_heldout.csv it also compares its classifier decisions, point by point, with the
+                                    ones the notebook stored independently
               step4_check.py        Algorithm A with each step-4 variant against the stored reference search -> results/step4_*.tsv
               rebase_v1.py          rebase of the stored runs to step 4 as in arXiv v1 (detect the changed step-4 models, recompute, merge)
               rebase_v1_extra.py    the H <= 5 part of the rebase: the pipeline file and the misses without a repair row
@@ -126,7 +128,8 @@ models are those of `b3_all_*.tsv`.
 **Algorithm A+ as a program.** `code/algorithm/aplus.py` runs Algorithm A+ on one point
 (`python3 code/algorithm/aplus.py --key 23:0:0:22:-32:-128 --triage results/final_triage_classifier.joblib`), using the classifier and threshold
 that `analysis.ipynb` saves. `--rule exact` selects the points for the deep search by the exact rule of Section 6.5 instead (a multiple fixed
-point, no classifier needed), and `--rule either` by either rule. `code/checks/aplus_check.py` runs it on a held-out sample and checks that every component and the answer agree with
+point, no classifier needed), and `--rule either` by either rule. The rules `classifier` and `either` require `--triage`; without it the
+program stops with an error rather than silently skipping the deep search. `code/checks/aplus_check.py` runs it on a held-out sample and checks that every component and the answer agree with
 the stored runs.
 
 Then run `code/ml/analysis.ipynb` from top to bottom (two to three hours). It is the only analysis notebook: it writes every table

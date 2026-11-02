@@ -461,17 +461,17 @@
    "points": 1000,
    "A": 0.448,
    "searched_exact": 0.179,
-   "Aplus_classifier": 1.84,
+   "Aplus_classifier": 1.83,
    "Aplus_exact": 2.6,
-   "Aplus_either": 2.64
+   "Aplus_either": 2.63
   },
   "time_deep5_B6_56u_locus.tsv": {
    "points": 1000,
    "A": 0.615,
    "searched_exact": 0.086,
-   "Aplus_classifier": 1.56,
+   "Aplus_classifier": 1.55,
    "Aplus_exact": 1.54,
-   "Aplus_either": 1.64
+   "Aplus_either": 1.63
   }
  },
  "step4": {

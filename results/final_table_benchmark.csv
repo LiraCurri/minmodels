@@ -5,7 +5,7 @@ deep5_B5_v3_locus_all.tsv,t_best3,0.018,0.015,0.025
 deep5_B5_v3_locus_all.tsv,t_repair,0.246,0.242,0.293
 deep5_B5_v3_locus_all.tsv,t_feat,0.0,0.0,0.0
 deep5_B5_v3_locus_all.tsv,t_deep,4.656,0.516,10.043
-deep5_B5_v3_locus_all.tsv,t_Aplus,0.825,0.582,1.2
+deep5_B5_v3_locus_all.tsv,t_Aplus,0.818,0.575,1.194
 deep5_B5_v3_locus_all.tsv,t_deep_everywhere,5.104,0.854,11.098
 deep5_B6_56u_locus.tsv,t_A,0.615,0.401,1.344
 deep5_B6_56u_locus.tsv,t_step5,0.017,0.014,0.022
@@ -13,5 +13,5 @@ deep5_B6_56u_locus.tsv,t_best3,0.018,0.015,0.025
 deep5_B6_56u_locus.tsv,t_repair,0.244,0.24,0.293
 deep5_B6_56u_locus.tsv,t_feat,0.0,0.0,0.0
 deep5_B6_56u_locus.tsv,t_deep,4.215,0.518,9.835
-deep5_B6_56u_locus.tsv,t_Aplus,0.962,0.702,1.651
+deep5_B6_56u_locus.tsv,t_Aplus,0.955,0.696,1.645
 deep5_B6_56u_locus.tsv,t_deep_everywhere,4.83,1.044,10.495

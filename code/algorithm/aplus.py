@@ -63,10 +63,11 @@ def multiple_fixed_point(xi):
 def algorithm_a_plus(xi, triage=None, rule='classifier'):
     """Algorithm A+ on a fine generic point with xi0*m12 != 0, given by its canonical key xi (six integers).
     rule: 'classifier' (needs triage, the dict of load_triage()), 'exact' (a multiple fixed point) or 'either'.
-    With rule='classifier' and triage=None, only Algorithm A and the repair are run. Returns (model, info)."""
+    The rules 'classifier' and 'either' require triage; without it a ValueError is raised rather than silently skipping the deep search.
+    Returns (model, info)."""
     from reduce import height
     if rule not in ('classifier', 'exact', 'either'): raise ValueError(f"rule must be 'classifier', 'exact' or 'either', not {rule!r}")
-    if rule == 'either' and triage is None: raise ValueError("rule='either' needs the triage classifier")
+    if rule in ('classifier', 'either') and triage is None: raise ValueError(f"rule={rule!r} needs the triage classifier (load_triage)")
     mA, m4 = algorithm_a(xi)
     cands = {'A': mA, 'repair': targeted_repair(m4)}
     info = {'h_step4': height(m4), 'rule': rule, 'multiple_fixed_point': multiple_fixed_point(xi)}
@@ -85,7 +86,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--key', required=True, help='canonical moduli point xi0:xi1:xi2:xi3:xi4:xi5')
     ap.add_argument('--rule', default='classifier', choices=['classifier', 'exact', 'either'])
-    ap.add_argument('--triage', help="results/final_triage_classifier.joblib; needed for --rule classifier (else no deep search) and --rule either")
+    ap.add_argument('--triage', help="results/final_triage_classifier.joblib; required for --rule classifier and --rule either")
     a = ap.parse_args()
+    if a.rule != 'exact' and not a.triage: ap.error('--triage is required for this rule')
     model, info = algorithm_a_plus([int(v) for v in a.key.split(':')], load_triage(a.triage) if a.triage else None, rule=a.rule)
     print(json.dumps(dict(model=model, **info)))
