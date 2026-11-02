@@ -2,16 +2,19 @@
 
 For each point (drawn from a deep-search result file, so that h_best of the reference search is known), in one worker process:
   t_step14   descent and steps 2-4 of Algorithm A (the model after step 4)
-  t_step5    step 5 as implemented (greedy, depth 3)              -> h_alg ;  t_A = t_step14 + t_step5
-  t_best3    step 5 keeping the best model of the whole depth-3 neighbourhood, repeated while it improves -> h_best3
-  t_repair   the targeted repair (chains of 1..3 moves at 2 and 3, then a word of length <= 2), then greedy step 5 -> h_repair
+  t_step5    the first-improvement reading of step 5 (depth 3), for comparison only -> h_alg of that reading
+  t_best3    step 5 as published: the best model of the whole depth-3 neighbourhood, repeated while it improves -> h_alg
+  t_repair   the targeted repair (chains of 1..3 moves at 2 and 3, then a word of length <= 2), then a first-improvement step 5 -> h_repair
   t_feat     the 61 features of the moduli point (classifier inference is timed separately in the notebook; it is ~1 ms)
   t_deep     the depth-5 reference search from the model after step 4 (only with --with-deep) -> h_deep
-Algorithm A+ per point: t_A + t_best3 + t_repair + t_feat + inference, plus t_deep on the flagged points.
+Algorithm A per point: t_step14 + t_best3.
+Algorithm A+ per point: t_step14 + t_best3 + t_repair + t_feat + inference, plus t_deep on the points the selection rule flags.
+t_step5 is part of neither; it is measured only to compare the two readings of step 5 (Table 9 of the paper).
 
 Run with nothing else on the machine and a fixed --workers, e.g.
   PYTHONPATH=code/enumerate:code/algorithm:code/checks:code/ml python3 code/checks/benchmark.py \
-      --deep results/deep5_B5_v3_locus_all.tsv results/deep5_B6_56_locus.tsv --n 1000 --with-deep --workers 8 --out results/benchmark.tsv
+      --deep results/deep5_B5_v3_locus_all.tsv --n 1000 --with-deep --workers 8 --out results/benchmark.tsv
+  (and --deep results/deep5_B6_56u_locus.tsv --out results/benchmark_B6u.tsv for the uniform sample at 5 < H <= 6)
 """
 import argparse, os, random, sys, time
 from multiprocessing import Pool
