@@ -1,4 +1,4 @@
-"""Figure 1(a) of the paper: schematic cross-section of the surface xi1 = xi2 = 0 at fixed t3 (not to scale).
+"""Figure 2(a) of the paper: schematic cross-section of the surface xi1 = xi2 = 0 at fixed t3 (not to scale).
 
 The cusp t5^2 = -t4^3/2, its two branches (xi5 > 0: imaginary attracting directions; xi5 < 0: real ones) and the cusp line xi4 = xi5 = 0.
 The two rates are the genuine-miss rates of Algorithm A on the two halves in the sample with H <= 5

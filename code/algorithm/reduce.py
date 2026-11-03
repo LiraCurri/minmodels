@@ -120,7 +120,7 @@ def reduce_inf(q):
 def local_search(q,depth=2):
     """First-improvement variant of step 5 (our first implementation; not the published rule): breadth-first over the eleven moves
     (z+1, z-1, -1/z, -z and the seven conjugations at p = 2, 3), and at the first depth containing a smaller model, move to the last such
-    model found there; repeat while the height decreases. Kept for the comparison in Section 5.1 and as the final search of the repair."""
+    model found there; repeat while the height decreases. Kept for the comparison in Section 4.3 and as the final search of the repair."""
     best=q; moves=GENS[:4]+pmoves(2)+pmoves(3)
     while True:
         frontier=[best]; seen={tuple(best)}; found=None

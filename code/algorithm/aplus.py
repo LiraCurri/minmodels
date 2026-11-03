@@ -6,7 +6,7 @@
     depth-5 reference search from the model after step 4  -> candidate 'deep'
 
 The selection rule is the triage classifier with its threshold t (rule='classifier', Algorithm A+ as evaluated in Section 8), the exact rule
-xi1^3 = 6 xi2^2, a multiple fixed point (rule='exact', Section 6.5), or either of the two (rule='either').
+xi1^3 = 6 xi2^2, a multiple fixed point (rule='exact', Section 8.2), or either of the two (rule='either').
 
 Every candidate is verified by recomputing its canonical invariants, and the smallest verified one is returned, so the answer is never
 larger than Algorithm A's (Proposition 2). The components are the functions that produced the paper's results: reduce.small_model and
@@ -57,7 +57,7 @@ def triage_score(xi, h_A, triage):
     return float(triage['model'].predict_proba(np.r_[x, np.float32(math.log10(h_A))].reshape(1, -1))[0, 1])
 
 def multiple_fixed_point(xi):
-    """True when the fixed-point quartic has a repeated root: xi1^3 = 6 xi2^2 (Section 6.5)."""
+    """True when the fixed-point quartic has a repeated root: xi1^3 = 6 xi2^2 (Section 6.1)."""
     return xi[1] ** 3 == 6 * xi[2] ** 2
 
 def algorithm_a_plus(xi, triage=None, rule='classifier'):

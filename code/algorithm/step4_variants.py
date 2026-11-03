@@ -9,9 +9,13 @@ with weights 1/|I'(alpha)|, which is undefined at a multiple root (cutoff 1e-12)
                               plane of R(F, t + u j) = prod_k (|alpha_k - t|^2 + u^2) / u (one factor 1/u for each root at infinity)
   covariant_points_phi2(q, mode)
                               mode 'replace': the covariant points of the quadratics, with the point of I replaced by the covariant point of Phi_2^*
-                              mode 'add':     the covariant points of reduce.py, with the covariant point of Phi_2^* added
+                              mode 'add':     the covariant points of the earlier implementation of reduce.py (STEP4 = 'float', which keeps the point of I with
+                                              bounded weights at a repeated root), with the covariant point of Phi_2^* added. On the locus,
+                                              'replace' is step 4 as published (STEP4 = 'v1') plus Phi_2^*, in double precision; the paper
+                                              reports 'replace'
   small_model_variant(q, variant)
-                              steps 2-4 of Algorithm A with step 4's covariant points given by the variant ('float' = reduce.py, 'hp', 'replace',
+                              steps 2-4 of Algorithm A with step 4's covariant points given by the variant ('v1' = reduce.py as published, 'float' = its
+                              earlier implementation, 'hp', 'replace',
                               'add'); returns (model after step 4, height after step 4)
 
 The rest of step 4 (the move into the fundamental domain, the greedy descent and the words of length at most 4) is that of reduce.reduce_inf.

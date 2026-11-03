@@ -1,4 +1,4 @@
-"""Check of the conventions for the multiple-fixed-point locus (Section 6.5).
+"""Check of the conventions for the multiple-fixed-point locus (Section 6.1).
 
 For each map, the multiplicity class read off the invariants -- triple or higher if xi1 = xi2 = 0, double if xi1^3 = 6 xi2^2 otherwise, simple
 otherwise -- is compared with the largest multiplicity of a root of the fixed-point quartic I = y f0 - x f1, factored exactly. The maps are random

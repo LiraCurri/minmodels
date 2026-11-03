@@ -47,9 +47,12 @@ code/
                                     --flags results/final_flags_heldout.csv it also compares its classifier decisions, point by point, with the
                                     ones the notebook stored independently
               step4_check.py        Algorithm A with each step-4 variant against the stored reference search -> results/step4_*.tsv
+                                    The paper (Table 6) reports 'replace': on the locus of multiple fixed points it is step 4 as published plus the
+                                    covariant point of Phi_2^* (in double precision). 'add' also keeps the point of I with bounded weights of the
+                                    earlier implementation, which is why its counts differ slightly (617 against 618 misses at H <= 5).
               rebase_v1.py          rebase of the stored runs to step 4 as in arXiv v1 (detect the changed step-4 models, recompute, merge)
               rebase_v1_extra.py    the H <= 5 part of the rebase: the pipeline file and the misses without a repair row
-              multiplicity_check.py the multiple-fixed-point classes read off the invariants against exact factorisation (Section 6.5)
+              multiplicity_check.py the multiple-fixed-point classes read off the invariants against exact factorisation (Section 6.1)
               verify_models.py      checks that every model of a pipeline file lies in its class
               deep_check.py         the depth-5 reference search from the step-4 model    -> results/deep5_*_locus*.tsv
               targeted_check.py     the targeted repair (8,400 composite moves), verified  -> results/targeted_*.tsv
@@ -62,7 +65,7 @@ code/
               validate.py, depthlabel.py, run_census*.py, hard.py, fine.py   earlier label and validation scripts
   ml/         features.py           the 61 features of a moduli point
               analysis.ipynb        THE AUTHORITATIVE ANALYSIS: recomputes every number, table and figure of the paper
-              fig_surface_section.py   the schematic of Figure 1a
+              fig_surface_section.py   the schematic of Figure 2a
               archive/              superseded notebooks (experiments_E1_E2*, experiments_v3, experiments_v4); do not use
 run_slice7.sh                       0.1% sampling of the census shell 6 < H <= 7 during enumeration
 results/final_*                     THE AUTHORITATIVE RESULT SET, written by analysis.ipynb (tables, figures, held-out evaluations, numbers)
@@ -127,16 +130,14 @@ models are those of `b3_all_*.tsv`.
 
 **Algorithm A+ as a program.** `code/algorithm/aplus.py` runs Algorithm A+ on one point
 (`python3 code/algorithm/aplus.py --key 23:0:0:22:-32:-128 --triage results/final_triage_classifier.joblib`), using the classifier and threshold
-that `analysis.ipynb` saves. `--rule exact` selects the points for the deep search by the exact rule of Section 6.5 instead (a multiple fixed
+that `analysis.ipynb` saves. `--rule exact` selects the points for the deep search by the exact rule of Section 8.2 instead (the locus of Section 6.1) (a multiple fixed
 point, no classifier needed), and `--rule either` by either rule. The rules `classifier` and `either` require `--triage`; without it the
 program stops with an error rather than silently skipping the deep search. `code/checks/aplus_check.py` runs it on a held-out sample and checks that every component and the answer agree with
 the stored runs.
 
 Then run `code/ml/analysis.ipynb` from top to bottom (two to three hours). It is the only analysis notebook: it writes every table
 to `results/final_*.csv`, the figures to `results/final_fig_*.pdf`, the held-out evaluations to `results/final_H56_evaluation.json`
-and `results/final_H67_evaluation.json`, and every number quoted in the text to `results/final_paper_numbers.json`. The figures of the
-paper are `final_fig_surface3d.pdf` (Figure 1b), `final_fig_surface_halves.pdf` (Figure 2), `final_fig_multiplicity.pdf` (Figure 3) and `final_fig_halg_pred.pdf` (Figure 4);
-Figure 1a, a schematic, is drawn by `code/ml/fig_surface_section.py`, which reads its two rates from `final_paper_numbers.json`. The held-out
+and `results/final_H67_evaluation.json`, and every number quoted in the text to `results/final_paper_numbers.json`. The figures of the paper are `final_fig_multiplicity.pdf` (Figure 1), `final_fig_surface3d.pdf` (Figure 2b) and `final_fig_surface_halves.pdf` (Figure 3); Figure 2a, a schematic, is drawn by `code/ml/fig_surface_section.py`, which reads its two rates from `final_paper_numbers.json`. The notebook also writes `final_fig_halg_pred.pdf`, which the paper does not use. The held-out
 shell 5 < H <= 6 is always the uniform sample (`*_B6_56u*`, `*_B6u*`); the files of the first, non-uniform sample
 (`pipeline_B6_56.tsv`, `deep5_B6_56_locus.tsv` in the release, `targeted_B6.tsv`, `b3_check_B6.tsv` in `results/archive/`) are
 superseded.
