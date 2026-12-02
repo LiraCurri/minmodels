@@ -1,4 +1,4 @@
-"""Variants of step 4 (reduction at infinity) of Algorithm A, for the experiments requested in review.
+"""Variants of step 4 (reduction at infinity) of Algorithm A, for the experiment of Section 7.3.
 
 reduce.py implements step 4 in double precision, and its covariant points include a point built from the roots of the fixed-point quartic I
 with weights 1/|I'(alpha)|, which is undefined at a multiple root (cutoff 1e-12). This module provides:

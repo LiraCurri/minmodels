@@ -9,7 +9,7 @@ For each point (drawn from a deep-search result file, so that h_best of the refe
   t_deep     the depth-5 reference search from the model after step 4 (only with --with-deep) -> h_deep
 Algorithm A per point: t_step14 + t_best3.
 Algorithm A+ per point: t_step14 + t_best3 + t_repair + t_feat + inference, plus t_deep on the points the selection rule flags.
-t_step5 is part of neither; it is measured only to compare the two readings of step 5 (Table 9 of the paper).
+t_step5 is part of neither; it is measured only to compare the two readings of step 5 (the running-time table of the paper).
 
 Run with nothing else on the machine and a fixed --workers, e.g.
   PYTHONPATH=code/enumerate:code/algorithm:code/checks:code/ml python3 code/checks/benchmark.py \

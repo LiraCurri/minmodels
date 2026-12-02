@@ -3,7 +3,7 @@ Every model Sage returns is verified by recomputing its canonical invariants. Ru
 import sys, glob; sys.path[:0] = ['code/enumerate', 'code/algorithm']
 import numpy as np, pandas as pd
 from aplus import verified
-W = 'results/round3/'
+W = 'results/checks/'
 SUB = ''
 # The raw records of the 300-point design, all under the stated protocol (60 s, one retry with prec=1000); see SAGE_PROVENANCE.md.
 RAW = ['run2_protocol60s_retry.tsv', 'sage_rerun34_0.tsv', 'sage_rerun34_1.tsv', 'sage_out_0.tsv', 'sage_out_1.tsv', 'sage_out_2.tsv']

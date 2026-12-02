@@ -1,15 +1,16 @@
-"""Algorithm A+ as one callable (Section 7 of the paper).
+"""Algorithm A+ as one callable (Section 8 of the paper).
 
     Algorithm A ([m3, Alg. 7.1], step 5 as published)      -> candidate 'A'
     the targeted repair, from the model after step 4      -> candidate 'repair'
     the selection rule; if it selects the point, the
     depth-5 reference search from the model after step 4  -> candidate 'deep'
 
-The selection rule is the triage classifier with its threshold t (rule='classifier', Algorithm A+ as evaluated in Section 8), the exact rule
-xi1^3 = 6 xi2^2, a multiple fixed point (rule='exact', Section 8.2), or either of the two (rule='either').
+The selection rule is the exact rule xi1^3 = 6 xi2^2, a multiple fixed point (rule='exact', Section 8.2; the default: at equal cost it
+recovers at least as many smaller models as the classifier, see results/checks/rules_compare.csv), the triage classifier with its threshold t
+(rule='classifier', Algorithm A+ as evaluated in Section 9), or either of the two (rule='either').
 
 Every candidate is verified by recomputing its canonical invariants, and the smallest verified one is returned, so the answer is never
-larger than Algorithm A's (Proposition 2). The components are the functions that produced the paper's results: reduce.small_model and
+larger than Algorithm A's (Remark 1). The components are the functions that produced the paper's results: reduce.small_model and
 reduce.local_search_best, targeted_check.targeted, deep_check.primes_for and deep_check.bfs, and the classifier saved by analysis.ipynb in
 results/final_triage_classifier.joblib (features.feats on the columns D, plus log10 of Algorithm A's height; threshold t).
 
@@ -60,7 +61,7 @@ def multiple_fixed_point(xi):
     """True when the fixed-point quartic has a repeated root: xi1^3 = 6 xi2^2 (Section 6.1)."""
     return xi[1] ** 3 == 6 * xi[2] ** 2
 
-def algorithm_a_plus(xi, triage=None, rule='classifier'):
+def algorithm_a_plus(xi, triage=None, rule='exact'):
     """Algorithm A+ on a fine generic point with xi0*m12 != 0, given by its canonical key xi (six integers).
     rule: 'classifier' (needs triage, the dict of load_triage()), 'exact' (a multiple fixed point) or 'either'.
     The rules 'classifier' and 'either' require triage; without it a ValueError is raised rather than silently skipping the deep search.
@@ -85,7 +86,7 @@ def algorithm_a_plus(xi, triage=None, rule='classifier'):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--key', required=True, help='canonical moduli point xi0:xi1:xi2:xi3:xi4:xi5')
-    ap.add_argument('--rule', default='classifier', choices=['classifier', 'exact', 'either'])
+    ap.add_argument('--rule', default='exact', choices=['exact', 'classifier', 'either'])
     ap.add_argument('--triage', help="results/final_triage_classifier.joblib; required for --rule classifier and --rule either")
     a = ap.parse_args()
     if a.rule != 'exact' and not a.triage: ap.error('--triage is required for this rule')

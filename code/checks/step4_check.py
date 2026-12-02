@@ -1,4 +1,4 @@
-"""Algorithm A with a different step 4, against the stored reference search (the experiment requested in review, M1).
+"""Algorithm A with a different step 4, against the stored reference search.
 
 For each selected point, run steps 1-4 of Algorithm A with each step-4 variant of code/algorithm/step4_variants.py --
   float    reduce.py as used for the paper (double precision; the point of the fixed-point quartic with the 1e-12 cutoff)

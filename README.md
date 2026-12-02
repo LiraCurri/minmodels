@@ -125,9 +125,11 @@ The stored `pipeline_*.tsv` files were produced with the first-improvement varia
 models are those of `b3_all_*.tsv`.
 
 **Algorithm A+ as a program.** `code/algorithm/aplus.py` runs Algorithm A+ on one point
-(`python3 code/algorithm/aplus.py --key 23:0:0:22:-32:-128 --triage results/final_triage_classifier.joblib`), using the classifier and threshold
-that `analysis.ipynb` saves. `--rule exact` selects the points for the deep search by the exact rule of Section 8.2 instead (the locus of Section 6.1) (a multiple fixed
-point, no classifier needed), and `--rule either` by either rule. The rules `classifier` and `either` require `--triage`; without it the
+(`python3 code/algorithm/aplus.py --key 23:0:0:22:-32:-128`). By default it selects the points for the deep search by the exact rule of
+Section 8.2 (a multiple fixed point, the locus of Section 6.1; no classifier needed), which, compared at equal cost, recovers at least as many
+smaller models as the classifier (`results/checks/rules_compare.csv`). `--rule classifier --triage results/final_triage_classifier.joblib`
+uses the classifier and threshold that `analysis.ipynb` saves, as in the paper's evaluation, and `--rule either` either rule. Negative keys
+need `--key=-23:0:0:168:-512:-8192`. The rules `classifier` and `either` require `--triage`; without it the
 program stops with an error rather than silently skipping the deep search. `code/checks/aplus_check.py` runs it on a held-out sample and checks that every component and the answer agree with
 the stored runs.
 
@@ -144,6 +146,43 @@ Other entry points:
   of xi0 (`./m3census B lo hi`), as in `run_slice7.sh`.
 - maps of small naive height: `gcc -O2 -o census3 code/enumerate/census3.c && for c in 0 1 2 3 4; do ./census3 4 $c $((c+1)); done > records.tsv`.
 - one point: `from descent import descend; from reduce import small_model; model, h_locus = small_model(descend(xi))`.
+
+## Additional checks
+
+Four checks beyond the analysis notebook: exact minimal heights by exhaustive enumeration, the selection rules of Algorithm A+ compared
+at equal cost, the primes above 13 at which the reference search does not move, and a baseline with SageMath. The scripts are in
+`code/checks/`, the outputs in `results/checks/`; all scripts run from the repository root.
+
+| script | what it does | output |
+|---|---|---|
+| `certify_enum.c` | exhaustive enumeration of the primitive maps with \|c_i\| <= H, filtered to the moduli points of the three samples (exact absolute invariants as a hash prefilter, then the canonical representative of `census3.c`) | `results/checks/h7.tsv.gz` |
+| `certify_compare.py` | exact h_min from those hits, against Algorithm A's answer and the reference search's best | printed |
+| `rules_compare.py` | the selection rules of Algorithm A+ at equal budget (points searched and benchmark time); recomputes the H <= 5 out-of-fold scores, uses the stored held-out scores | `results/checks/rules_compare.csv`, `rules_curve.csv`, `scores_*.csv` |
+| `bigprime_check.py` | the blind spot of the reference search: one conjugation at each prime 13 < p <= 400 with p^2 \| Res, then step 5 as published | `results/checks/bigprime*.tsv` |
+| `sage_points.py`, `sage_baseline.py`, `sage_compare.py` | the Sage baseline: `minimal_model()` then `reduced_form()` (passagemath 10.8, default options, 60 s per point, one retry with `prec=1000`), from the descended model | `results/checks/sage_out*.tsv`, `sage_summary.csv` |
+
+```
+gcc -O3 -march=native -Icode/enumerate -o certify_enum code/checks/certify_enum.c
+tail -q -n +2 results/b3_all_B5.tsv results/b3_all_B6u.tsv results/b3_all_B7.tsv | cut -f1 | sort -u > targets.txt
+./certify_enum 7 0 8 targets.txt | gzip > results/checks/h7.tsv.gz   # about 25 CPU-minutes; split the range 0..8 of c0 across cores
+python3 code/checks/certify_compare.py 7 results/checks/h7.tsv.gz
+python3 code/checks/rules_compare.py results/checks
+python3 code/checks/bigprime_check.py results/checks/bigprime.tsv 54 0 0 400
+python3 code/checks/bigprime_check.py results/checks/bigprime_ho.tsv 0 50 50 400   # each writes OUT.0; the stored files are renamed to OUT
+pip install passagemath-schemes passagemath-flint passagemath-pari passagemath-symbolics   # in a separate virtual environment
+python3 code/checks/sage_points.py results/checks/points.tsv
+SAGE_PYTHON=/path/to/sage-venv/bin/python code/checks/sage_watchdog.sh results/checks/points3_0.tsv results/checks/sage_out_0.tsv 180
+python3 code/checks/sage_compare.py
+```
+
+The Sage experiment uses the 300-point design of `results/checks/sage_design.tsv`; which raw file holds which points, and why the first run
+was redone, is in `results/checks/SAGE_PROVENANCE.md`. `sage_compare.py` reads exactly those raw files and stops if they do not cover the design.
+Long Sage runs should go through `sage_watchdog.sh` (some Sage calls ignore the 60 s alarm).
+
+`certify_compare.py` certifies h_min = H+1 whenever no model of height <= H exists and Algorithm A or the reference search has one of
+height H+1, and counts the failures of Algorithm A and of the reference search over all certified points (it reports the one failure of
+Algorithm A, at h_min = 8).
+
 
 ## File formats
 

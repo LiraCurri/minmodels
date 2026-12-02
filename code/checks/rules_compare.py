@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from features import feats, NAMES
 
 R = 'results/'
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'results/round3'
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'results/checks'
 import os; os.makedirs(OUT, exist_ok=True)
 
 def clf():

@@ -1,6 +1,6 @@
-# Provenance of the Sage baseline (Table 11)
+# Provenance of the Sage baseline
 
-**Design.** `sage_design.tsv` lists the 300 points of Table 11 (140 random points: 60 at H <= 5, 40 in each held-out sample; 162 random misses
+**Design.** `sage_design.tsv` lists the 300 points of the Sage comparison (140 random points: 60 at H <= 5, 40 in each held-out sample; 162 random misses
 of Algorithm A: 81, 40 and 41; two points are both). The design was not drawn in one step: it is the union of the points already run when the
 Sage experiment was cut down for time (the first 60 below) and a seeded random completion (`points3_*.tsv`, numpy seed 4). It is fixed by
 this file, not by a seed.
