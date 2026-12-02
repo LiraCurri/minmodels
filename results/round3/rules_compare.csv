@@ -1,0 +1,31 @@
+sample,rule,searched,misses,misses_pct,genuine,genuine_pct,time_x_A
+B5,"classifier, t fixed (as published)",5.0,747/836,89.4,718/782,91.8,1.81
+B5,exact rule (multiple fixed point),17.1,765/836,91.5,731/782,93.5,2.61
+B5,either rule,17.4,765/836,91.5,731/782,93.5,2.61
+B5,"classifier, top share = exact rule",17.1,782/836,93.5,743/782,95.0,3.9
+B5,"locus ranked by classifier, top 5%",5.0,749/836,89.6,720/782,92.1,1.81
+B5,classifier top 2.5% + locus,17.1,765/836,91.5,731/782,93.5,2.61
+B5,"exploratory: classifier with multiplicity, t at 95th pct",5.0,747/836,89.4,719/782,91.9,1.81
+B5,"exploratory: classifier with multiplicity, top share = exact rule",17.1,791/836,94.6,749/782,95.8,3.6
+B5,repair only (no deep search),0.0,545/836,65.2,544/782,69.6,1.55
+B5,deep search everywhere,100.0,836/836,100.0,782/782,100.0,11.97
+B6u,"classifier, t fixed (as published)",5.0,106/130,81.5,98/117,83.8,1.55
+B6u,exact rule (multiple fixed point),9.4,112/130,86.2,102/117,87.2,1.54
+B6u,either rule,10.0,113/130,86.9,103/117,88.0,1.62
+B6u,"classifier, top share = exact rule",9.4,116/130,89.2,106/117,90.6,1.96
+B6u,"locus ranked by classifier, top 5%",5.0,106/130,81.5,98/117,83.8,1.47
+B6u,classifier top 2.5% + locus,9.4,112/130,86.2,102/117,87.2,1.54
+B6u,"exploratory: classifier with multiplicity, t at 95th pct",5.6,112/130,86.2,103/117,88.0,1.49
+B6u,"exploratory: classifier with multiplicity, top share = exact rule",9.4,117/130,90.0,106/117,90.6,1.67
+B6u,repair only (no deep search),0.0,76/130,58.5,76/117,65.0,1.4
+B6u,deep search everywhere,100.0,130/130,100.0,117/117,100.0,8.26
+B7,"classifier, t fixed (as published)",5.1,147/188,78.2,137/166,82.5,
+B7,exact rule (multiple fixed point),8.4,167/188,88.8,154/166,92.8,
+B7,either rule,9.2,168/188,89.4,155/166,93.4,
+B7,"classifier, top share = exact rule",8.4,155/188,82.4,141/166,84.9,
+B7,"locus ranked by classifier, top 5%",5.0,151/188,80.3,139/166,83.7,
+B7,classifier top 2.5% + locus,8.4,167/188,88.8,154/166,92.8,
+B7,"exploratory: classifier with multiplicity, t at 95th pct",6.1,160/188,85.1,147/166,88.6,
+B7,"exploratory: classifier with multiplicity, top share = exact rule",8.4,166/188,88.3,152/166,91.6,
+B7,repair only (no deep search),0.0,110/188,58.5,110/166,66.3,
+B7,deep search everywhere,100.0,188/188,100.0,166/166,100.0,
