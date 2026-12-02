@@ -13,6 +13,8 @@ Every candidate is verified by recomputing its canonical invariants, and the sma
 larger than Algorithm A's (Remark 1). The components are the functions that produced the paper's results: reduce.small_model and
 reduce.local_search_best, targeted_check.targeted, deep_check.primes_for and deep_check.bfs, and the classifier saved by analysis.ipynb in
 results/final_triage_classifier.joblib (features.feats on the columns D, plus log10 of Algorithm A's height; threshold t).
+The deep search here is limited by the node budget only; the experiments (deep_check.py) also stopped each search after 600 s,
+so on points where that timeout was reached this function may search further and return an equal or smaller model.
 
 Usage (from the repository root, PYTHONPATH=code/enumerate:code/algorithm:code/checks:code/ml):
     python3 code/algorithm/aplus.py --key 23:0:0:22:-32:-128 [--rule classifier|exact|either] [--triage results/final_triage_classifier.joblib]
