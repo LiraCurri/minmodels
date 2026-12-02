@@ -1,5 +1,0 @@
-features,R2,R2_H4_to_5,median_pred_halg_ge_100,median_pred_halg_ge_1000
-D,0.465,0.307,2.23,2.51
-D + valuations at 11-31,0.541,0.387,2.29,2.61
-"... + valuations of m12, I6 at 37-97",0.543,0.402,2.3,2.61
-"... + large-prime part of m12, I6 (all primes)",0.622,0.453,2.39,2.75

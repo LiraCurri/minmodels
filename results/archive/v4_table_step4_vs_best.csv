@@ -1,5 +1,0 @@
-group,points,genuine_rate,step5_lowers,median_step4_over_alg,median_step4_over_best,step4_at_least_twice_best
-off the surface,58452,0.0037,0.11,1.0,1.0,0.023
-"surface, xi5 < 0",1523,0.2902,0.423,1.0,1.04,0.016
-"surface, xi5 > 0",1542,0.0376,0.636,1.1,1.13,0.012
-cusp line,208,0.0,0.587,2.0,2.0,0.538

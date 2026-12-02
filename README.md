@@ -16,8 +16,8 @@ everywhere; the variant appears in the paper only as a labelled comparison.
 the covariant point built from the roots of the fixed-point quartic is not used when the quartic has a repeated root (decided exactly by its
 discriminant), and the covariant points are computed with 60 significant digits when a coefficient exceeds 1e9. An earlier implementation
 (`STEP4 = 'float'`) used that point at repeated roots too, with a cutoff, in double precision; the runs made with it were rebased to v1 by
-`rebase_v1.py` and `rebase_v1_extra.py` (only the points whose step-4 model changes were recomputed, with the same workers), and the pre-rebase
-files are kept in `results/archive_float/` with the rebase's working files in `results/rebase_v1/`. The other result files (`start_check.tsv`,
+`rebase_v1.py` and `rebase_v1_extra.py` (only the points whose step-4 model changes were recomputed, with the same workers), and the rebase's
+working files are in `results/rebase_v1/`. The other result files (`start_check.tsv`,
 `benchmark*.tsv`, `step4_*.tsv`) were rerun under v1.
 
 Everything here is computed from the formulas of Badr–Shaska–Shaska (invariants, strata) and of the M3 paper (canonical
@@ -66,13 +66,9 @@ code/
   ml/         features.py           the 61 features of a moduli point
               analysis.ipynb        THE AUTHORITATIVE ANALYSIS: recomputes every number, table and figure of the paper
               fig_surface_section.py   the schematic of Figure 2a
-              archive/              superseded notebooks (experiments_E1_E2*, experiments_v3, experiments_v4); do not use
 run_slice7.sh                       0.1% sampling of the census shell 6 < H <= 7 during enumeration
 results/final_*                     THE AUTHORITATIVE RESULT SET, written by analysis.ipynb (tables, figures, held-out evaluations, numbers)
 results/                            the stored runs the notebook reads (pipeline_*, deep5_*, targeted_*, b3_check_*, benchmark*)
-results/archive/                    superseded results: v3_* and v4_* tables, and the first sample of 5 < H <= 6, which was not
-                                    uniform (see README.txt there); none of them is used by the paper
-results/archive_float/              the result files before the rebase to arXiv v1 (step 4 as in the earlier implementation); not used by the paper
 results/rebase_v1/                  the rebase's working files: detect_*.tsv (step-4 heights under both implementations, per point) and
                                     recompute_*.tsv (the recomputed rows)
 ```
@@ -139,8 +135,8 @@ Then run `code/ml/analysis.ipynb` from top to bottom (two to three hours). It is
 to `results/final_*.csv`, the figures to `results/final_fig_*.pdf`, the held-out evaluations to `results/final_H56_evaluation.json`
 and `results/final_H67_evaluation.json`, and every number quoted in the text to `results/final_paper_numbers.json`. The figures of the paper are `final_fig_multiplicity.pdf` (Figure 1), `final_fig_surface3d.pdf` (Figure 2b) and `final_fig_surface_halves.pdf` (Figure 3); Figure 2a, a schematic, is drawn by `code/ml/fig_surface_section.py`, which reads its two rates from `final_paper_numbers.json`. The notebook also writes `final_fig_halg_pred.pdf`, which the paper does not use. The held-out
 shell 5 < H <= 6 is always the uniform sample (`*_B6_56u*`, `*_B6u*`); the files of the first, non-uniform sample
-(`pipeline_B6_56.tsv`, `deep5_B6_56_locus.tsv` in the release, `targeted_B6.tsv`, `b3_check_B6.tsv` in `results/archive/`) are
-superseded.
+(`pipeline_B6_56.tsv`, `deep5_B6_56_locus.tsv` in the release) are superseded: that sample had 0.76% of its points on the surface
+xi1 = xi2 = 0, against 1.91% in the census.
 
 Other entry points:
 
