@@ -4,7 +4,7 @@ Code and results for the paper *Where models of minimal height are hard to find:
 (E. Shaska). Given a rational point P of the moduli space M3 of cubic rational maps over Q, the problem is to find a map in the
 class of P with the smallest possible integer coefficients. Algorithm A (the explicit descent, minimisation, reduction and local
 search of the M3 paper, Alg. 7.1) returns an upper bound h_alg for the minimal height. This repository measures where it fails,
-locates the failures, and evaluates Algorithm A+, which adds a targeted repair and a classifier-guided deep search.
+locates the failures, and evaluates Algorithm A+, which adds a targeted repair and a deep search on the maps with a multiple fixed point (the exact rule, the default; a classifier rule is also available).
 
 **Which answer is Algorithm A's.** Algorithm A follows Alg. 7.1 as published: step 5 keeps the best model of the whole depth-3
 neighbourhood and repeats while the height decreases. The `h_alg` column of the `pipeline_*`, `deep5_*` and `targeted_*` files is the
